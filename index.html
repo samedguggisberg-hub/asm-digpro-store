@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASM DigPro | Smart Templates, AI Agents &amp; Digital Guides</title>
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-fuchsia-600 to-sky-500 flex items-center justify-center font-extrabold text-white text-sm">A</div>
+        <span class="font-bold text-lg tracking-tight">ASM DigPro</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#products" class="hover:text-white">Digital Products</a>
+        <a href="#free-kit" class="hover:text-white">Free Starter Kit</a>
+        <a href="#faq" class="hover:text-white">Payment &amp; Delivery</a>
+        <a href="#contact" class="hover:text-white">Custom Requests</a>
+      </nav>
+      <a id="nav-store-link" href="#" target="_blank" rel="noopener noreferrer"
+         class="bg-fuchsia-700 hover:bg-fuchsia-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+        Visit Full Store &rarr;
+      </a>
+    </div>
+  </header>
+
+  <!-- Visual Split Hero -->
+  <section class="max-w-6xl mx-auto px-4 pt-12 pb-14 grid lg:grid-cols-2 gap-10 items-center">
+    <div>
+      <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-indigo-950 text-indigo-300 border border-indigo-800 mb-4">
+        🇬🇭 BUILT IN GHANA &bull; 🌍 INSTANT GLOBAL DELIVERY
+      </span>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
+        Smart Digital Systems That Save Time &amp; Grow Revenue
+      </h1>
+      <p class="mt-4 text-slate-300 text-base md:text-lg leading-relaxed">
+        Ready-to-use Excel &amp; Google Sheets trackers, human-in-the-loop AI growth agents, and practical playbooks. Pay easily via MTN MoMo, Telecel Cash (GHS), or International Cards (USD).
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#products" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition">
+          Explore Products
+        </a>
+        <a href="#free-kit" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-3 rounded-xl border border-slate-700 transition">
+          🎁 Free Starter Sheet
+        </a>
+      </div>
+      <p id="utm-banner" class="hidden mt-4 text-xs text-emerald-400"></p>
+    </div>
+
+    <!-- Visual Product Preview Mockup Card -->
+    <div class="bg-gradient-to-br from-slate-900 via-indigo-950/60 to-slate-900 border border-slate-800 rounded-2xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+        </div>
+        <span class="text-xs text-slate-400 font-mono">ASM_Inventory_Dashboard.xlsx</span>
+      </div>
+      <div class="grid grid-cols-3 gap-3 mb-4">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+          <span class="text-[11px] text-slate-400">Daily Sales</span>
+          <p class="text-base font-bold text-emerald-400 mt-0.5">GHS 4,850</p>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+          <span class="text-[11px] text-slate-400">Stock Health</span>
+          <p class="text-base font-bold text-sky-400 mt-0.5">96% Ready</p>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+          <span class="text-[11px] text-slate-400">Net Margin</span>
+          <p class="text-base font-bold text-fuchsia-400 mt-0.5">+34.2%</p>
+        </div>
+      </div>
+      <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2.5 text-xs">
+        <div class="flex justify-between items-center">
+          <span class="text-slate-300">📊 Automated Stock &amp; MoMo Reconciliation</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300">Active</span>
+        </div>
+        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+          <div class="bg-gradient-to-r from-sky-400 to-emerald-400 h-full w-4/5"></div>
+        </div>
+        <div class="flex justify-between items-center pt-1">
+          <span class="text-slate-300">🤖 AI Spamless Growth &amp; Campaign Pack</span>
+          <span class="px-2 py-0.5 rounded bg-sky-950 text-sky-300">Ready</span>
+        </div>
+        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+          <div class="bg-gradient-to-r from-fuchsia-500 to-indigo-400 h-full w-3/4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog With Visual Headers / Screenshot Support -->
+  <section id="products" class="max-w-6xl mx-auto px-4 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl font-bold">Featured Digital Products</h2>
+        <p class="text-sm text-slate-400">Instant download immediately after checkout via Selar.</p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <button onclick="filterProducts('all', this)" class="filter-btn bg-sky-500 text-slate-950 px-3 py-2 rounded-lg">All</button>
+        <button onclick="filterProducts('sheets', this)" class="filter-btn bg-slate-800 text-slate-200 px-3 py-2 rounded-lg">Excel &amp; Sheets</button>
+        <button onclick="filterProducts('ai', this)" class="filter-btn bg-slate-800 text-slate-200 px-3 py-2 rounded-lg">AI Agents</button>
+        <button onclick="filterProducts('ebook', this)" class="filter-btn bg-slate-800 text-slate-200 px-3 py-2 rounded-lg">E-Books &amp; Guides</button>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6" id="product-grid"></div>
+  </section>
+
+  <!-- Free Lead Magnet -->
+  <section id="free-kit" class="max-w-4xl mx-auto px-4 py-8">
+    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-indigo-800/60 rounded-2xl p-6 md:p-8 text-center">
+      <h2 class="text-2xl font-bold">🎁 Free Download: Daily Business Cashflow Mini-Sheet</h2>
+      <p class="text-sm text-slate-300 mt-2 max-w-xl mx-auto">
+        Enter your name and email to unlock the free starter template and receive occasional product updates (unsubscribe anytime).
+      </p>
+      <form onsubmit="handleFreeKitSignup(event)" class="mt-5 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+        <input id="lead-name" type="text" required placeholder="Your Name"
+               class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
+        <input id="lead-email" type="email" required placeholder="Your Email Address"
+               class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
+        <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition">
+          Unlock Free Kit
+        </button>
+      </form>
+      <p id="signup-feedback" class="mt-3 text-xs text-emerald-300 hidden"></p>
+    </div>
+  </section>
+
+  <!-- Payment & Delivery -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 py-8">
+    <h2 class="text-xl font-bold mb-4 text-center">Payment &amp; Instant Delivery</h2>
+    <div class="grid md:grid-cols-2 gap-4 text-sm">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <h3 class="font-semibold text-white">🇬🇭 Paying from Ghana</h3>
+        <p class="text-slate-400 mt-1">Pay securely in GHS using MTN Mobile Money, Telecel Cash, AT Money, or local Visa/Mastercard on Selar.</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <h3 class="font-semibold text-white">🌍 Paying Globally</h3>
+        <p class="text-slate-400 mt-1">Pay in USD, GBP, EUR, or NGN via Stripe/Paystack cards with automatic email receipt and instant file download.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy-Safe Inquiry Form -->
+  <section id="contact" class="max-w-4xl mx-auto px-4 py-8">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8">
+      <h2 class="text-xl font-bold">📩 Contact ASM DigPro / Request a Custom Template or AI Agent</h2>
+      <p class="text-sm text-slate-400 mt-1">
+        Need a custom Excel/Google Sheets tracker, business automation, or bulk license? Send an inquiry below.
+      </p>
+      <form onsubmit="handleInquirySubmit(event)" class="mt-5 grid md:grid-cols-2 gap-4">
+        <input id="inq-name" type="text" required placeholder="Your Full Name"
+               class="px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
+        <input id="inq-email" type="email" required placeholder="Your Reply Email Address"
+               class="px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
+        <select id="inq-topic"
+                class="md:col-span-2 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+          <option value="Custom Excel / Google Sheets Template">Custom Excel / Google Sheets Template</option>
+Custom AI Agent / Business Automation
+Product Support / Download Question
+Partnership / Bulk Licensing
+
+
+
+Protected inquiry routing • Replies sent to your email.
+
+Send Inquiry →
+
+
+Follow on X
+•
+Selar Storefront
+•
+Growth Studio
+© 2026 ASM DigPro • Built in Ghana. All rights reserved.
+const STORE_BASE = "https://selar.com";
+const STORE_PROFILE_PATH = "/m/M_Abdul_Somed";
+const LIVE_AGENT_URL = "streamlit.app";
+// Add an "imageUrl": "images/tracker.png" property to any product below once you save screenshots in an images/ folder!
+const PRODUCTS = [
+{
+category: "sheets",
+badge: "Excel & Google Sheets",
+badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-800",
+visualGradient: "from-emerald-900/70 via-teal-950 to-slate-900",
+visualIcon: "📊",
+visualLabel: "INVENTORY & MOMO TRACKER",
+imageUrl: "",
+title: "Small Business Inventory & Sales Tracker",
+description: "Track daily stock levels, automatic low-stock alerts, profit margins, and daily MoMo/cash sales without expensive monthly software.",
+bullets: [
+"Works offline in Excel & online in Google Sheets",
+"Ideal for retail shops, pharmacies & mini-marts",
+"Includes step-by-step setup guide"
+],
+priceGhs: "GHS 80",
+priceUsd: "$7",
+checkoutPath: STORE_PROFILE_PATH,
+ctaText: "Buy Now →",
+ctaClass: "bg-fuchsia-700 hover:bg-fuchsia-600 text-white"
+},
+{
+category: "ai",
+badge: "AI Agent & Automation",
+badgeClass: "bg-sky-950 text-sky-300 border-sky-800",
+visualGradient: "from-sky-900/70 via-indigo-950 to-slate-900",
+visualIcon: "🤖",
+visualLabel: "SPAMLESS AI GROWTH AGENT",
+imageUrl: "",
+title: "AI Product Growth & Ad Copy Agent",
+description: "Research live buyer pain points in Ghana & globally, generate X threads, LinkedIn posts & SEO articles with UTM tracking links.",
+bullets: [
+"Human-in-the-loop approval before posting",
+"Localized for Ghana (GHS/MoMo) & Global buyers",
+"Auto-logs campaigns to Google Sheets"
+],
+priceGhs: "GHS 150",
+priceUsd: "$12",
+checkoutPath: STORE_PROFILE_PATH,
+ctaText: "Get Access →",
+ctaClass: "bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold"
+},
+{
+category: "ebook",
+badge: "E-Book & Action Guide",
+badgeClass: "bg-amber-950 text-amber-300 border-amber-800",
+visualGradient: "from-amber-900/60 via-orange-950 to-slate-900",
+visualIcon: "📘",
+visualLabel: "AUTOMATION PLAYBOOK PDF",
+imageUrl: "",
+title: "AI & Spreadsheet Automation Playbook",
+description: "A practical handbook showing entrepreneurs, students, and freelancers how to turn simple spreadsheets and AI prompts into daily income.",
+bullets: [
+"Copy-and-paste business & productivity prompts",
+"Pricing & selling digital products in Africa",
+"Mobile-friendly PDF format"
+],
+priceGhs: "GHS 50",
+priceUsd: "$5",
+checkoutPath: STORE_PROFILE_PATH,
+ctaText: "Get Guide →",
+ctaClass: "bg-fuchsia-700 hover:bg-fuchsia-600 text-white"
+}
+];
+const fullStoreUrl = STORE_BASE + STORE_PROFILE_PATH;
+document.getElementById("nav-store-link").href = fullStoreUrl;
+document.getElementById("footer-store-link").href = fullStoreUrl;
+document.getElementById("footer-app-link").href = LIVE_AGENT_URL;
+document.getElementById("footer-x-link").href = "https://x.com" + "/M_Abdul_Somed";
+    const WHATSAPP_NUMBER = ""; // Optional: put "233XXXXXXXXX" here if you want direct WhatsApp chat, or leave "" to use Selar contact
+    const waTarget = WHATSAPP_NUMBER
+      ? ("https://wa.me" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Hello ASM DigPro, I visited your digital storefront and have an inquiry."))
+      : fullStoreUrl;
+    document.getElementById("footer-wa-link").href = waTarget;
+const params = new URLSearchParams(window.location.search);
+const utmSource = (params.get("utm_source") || "").replace(/[^a-zA-Z0-9_-]/g, "");
+if (utmSource) {
+const banner = document.getElementById("utm-banner");
+banner.textContent = "Welcome from " + utmSource + "!";
+banner.classList.remove("hidden");
+}
+function renderProducts() {
+const grid = document.getElementById("product-grid");
+grid.innerHTML = PRODUCTS.map(p => {
+const dest = p.externalUrl ? p.externalUrl : (STORE_BASE + p.checkoutPath);
+const bulletHtml = p.bullets.map(b => <li>&#10003; ${b}</li>).join("");
+const visualHeader = p.imageUrl
+? <img src="${p.imageUrl}" alt="${p.title}" class="w-full h-44 object-cover rounded-xl mb-4 border border-slate-800" />
+: <div class="w-full h-40 rounded-xl mb-4 bg-gradient-to-br ${p.visualGradient} border border-slate-800 flex flex-col items-center justify-center p-4 text-center"> <span class="text-4xl mb-2">${p.visualIcon}</span> <span class="text-[11px] font-bold tracking-widest text-slate-300 uppercase">${p.visualLabel}</span> </div>;
+return `
+
+
+${visualHeader}
+${p.badge}
+${p.title}
+${p.description}
+${bulletHtml}
+Instant Access
+${p.priceGhs} / ${p.priceUsd}
+
+
+${p.ctaText}
+
+
+
+`;
+}).join("");
+}
+function filterProducts(category, btnEl) {
+document.querySelectorAll(".filter-btn").forEach(b => {
+b.className = "filter-btn bg-slate-800 text-slate-200 px-3 py-2 rounded-lg";
+});
+if (btnEl) {
+btnEl.className = "filter-btn bg-sky-500 text-slate-950 px-3 py-2 rounded-lg";
+}
+document.querySelectorAll(".product-card").forEach(card => {
+card.style.display = (category === "all" || card.dataset.category === category) ? "flex" : "none";
+});
+}
+function handleFreeKitSignup(e) {
+e.preventDefault();
+const name = document.getElementById("lead-name").value.trim();
+const email = document.getElementById("lead-email").value.trim();
+const fb = document.getElementById("signup-feedback");
+const target = fullStoreUrl + "?utm_source=free_kit&lead=" + encodeURIComponent(email);
+fb.textContent = "Thank you, " + name + "! Opening your free starter download on Selar...";
+fb.classList.remove("hidden");
+setTimeout(() => { window.open(target, "_blank"); }, 700);
+}
+function handleInquirySubmit(e) {
+e.preventDefault();
+const name = document.getElementById("inq-name").value.trim();
+const email = document.getElementById("inq-email").value.trim();
+const topic = document.getElementById("inq-topic").value;
+const fb = document.getElementById("inq-feedback");
+fb.textContent = "Thank you, " + name + " (" + email + ")! Your inquiry regarding '" + topic + "' has been prepared—visit our Selar store message desk to complete delivery.";
+fb.classList.remove("hidden");
+setTimeout(() => { window.open(fullStoreUrl, "_blank"); }, 900);
+}
+renderProducts();
+
+
+
+
