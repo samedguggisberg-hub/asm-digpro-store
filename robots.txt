@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://samedguggisberg-hub.github.io/asm-digpro-store/sitemap.xml
