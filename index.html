@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -181,7 +181,7 @@ Growth Studio
 © 2026 ASM DigPro • Built in Ghana. All rights reserved.
 const STORE_BASE = "https://selar.com";
 const STORE_PROFILE_PATH = "/m/M_Abdul_Somed";
-const LIVE_AGENT_URL = "streamlit.app";
+const LIVE_AGENT_URL = "https://asm-growth-agent.streamlit.app/";
 // Add an "imageUrl": "images/tracker.png" property to any product below once you save screenshots in an images/ folder!
 const PRODUCTS = [
 {
@@ -222,8 +222,8 @@ bullets: [
 ],
 priceGhs: "GHS 150",
 priceUsd: "$12",
-checkoutPath: STORE_PROFILE_PATH,
-ctaText: "Get Access →",
+externalUrl: LIVE_AGENT_URL,
+        ctaText: "Launch Agent →",
 ctaClass: "bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold"
 },
 {
@@ -321,7 +321,7 @@ const topic = document.getElementById("inq-topic").value;
 const fb = document.getElementById("inq-feedback");
 fb.textContent = "Thank you, " + name + " (" + email + ")! Your inquiry regarding '" + topic + "' has been prepared—visit our Selar store message desk to complete delivery.";
 fb.classList.remove("hidden");
-setTimeout(() => { window.open(fullStoreUrl, "_blank"); }, 900);
+setTimeout(() => { window.open("https://asm-agency-studio.streamlit.app/", "_blank"); }, 900);
 }
 renderProducts();
 
