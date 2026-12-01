@@ -1,0 +1,30 @@
+<svg xmlns="http://w3.org" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="book" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" rx="24" fill="url(#bg3)"/>
+  <rect x="36" y="34" width="728" height="382" rx="18" fill="#0f172a" stroke="#78350f" stroke-width="2"/>
+  <rect x="74" y="68" width="210" height="310" rx="14" fill="url(#book)"/>
+  <rect x="74" y="68" width="22" height="310" rx="6" fill="#b45309"/>
+  <text x="188" y="138" text-anchor="middle" fill="#020617" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">ASM DIGPRO EDITION</text>
+  <text x="188" y="185" text-anchor="middle" fill="#020617" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="900">AI &amp; SHEETS</text>
+  <text x="188" y="218" text-anchor="middle" fill="#020617" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="900">PLAYBOOK</text>
+  <rect x="122" y="252" width="132" height="32" rx="16" fill="#020617"/>
+  <text x="188" y="273" text-anchor="middle" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">PDF ACTION GUIDE</text>
+  <text x="325" y="116" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">INSTANT DIGITAL DOWNLOAD</text>
+  <text x="325" y="156" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800">Turn Simple Tools Into</text>
+  <text x="325" y="192" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800">Daily Business Income</text>
+  <text x="325" y="242" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="15">&#10003; Copy-and-paste AI prompts for business &amp; work</text>
+  <text x="325" y="276" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="15">&#10003; Practical spreadsheet automation templates</text>
+  <text x="325" y="310" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="15">&#10003; Step-by-step pricing &amp; selling guide for Africa</text>
+  <rect x="325" y="340" width="220" height="36" rx="10" fill="#1e293b"/>
+  <text x="435" y="363" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">GHS 50 / $5 &bull; Mobile Ready</text>
+</svg>
