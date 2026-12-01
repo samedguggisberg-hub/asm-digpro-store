@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://yjbfpdanyqnkozharony.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlqYmZwZGFueXFua296aGFyb255Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5NDcwMjk4MiwiZXhwIjoyMTEwMjc4OTgyfQ.lvkBHz1Lc6hC38GLZ1JLWVbIa1KePS6hhlZYh8ILeIE";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_PUBLIC_ANON_KEY_HERE";
 const STORE_URL = "https://selar.com/m/M_Abdul_Somed";
 const AGENCY_URL = "https://asm-agency-studio.streamlit.app/";
 

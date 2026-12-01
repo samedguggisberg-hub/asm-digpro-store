@@ -7,7 +7,7 @@
     "category": "sheets",
     "description": "Track daily stock levels, automatic low-stock alerts, profit margins, and daily MoMo/cash sales without expensive monthly software.",
     "badgeTone": "emerald",
-    "priceUsd": "",
+    "priceUsd": "$7",
     "id": "inv-tracker",
     "previewHighlights": [
       "Automated Stock Reorder Alerts (Red/Amber/Green status)",
@@ -30,7 +30,7 @@
     "category": "ai",
     "description": "Research live buyer pain points in Ghana & globally, generate X threads, LinkedIn posts & SEO articles with UTM tracking links.",
     "badgeTone": "sky",
-    "priceUsd": "",
+    "priceUsd": "$12",
     "id": "growth-agent",
     "previewHighlights": [
       "Live Search Demand Discovery for Ghana (gl: gh) & Global Markets",
@@ -53,7 +53,7 @@
     "category": "ebook",
     "description": "A practical handbook showing entrepreneurs, students, and freelancers how to turn simple spreadsheets and AI prompts into daily income.",
     "badgeTone": "amber",
-    "priceUsd": "",
+    "priceUsd": "$5",
     "id": "automation-playbook",
     "previewHighlights": [
       "25+ Ready-to-Use AI Prompts for Accounting, Sales & Operations",
