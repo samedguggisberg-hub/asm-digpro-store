@@ -1,0 +1,71 @@
+[
+  {
+    "title": "Small Business Inventory & Sales Tracker",
+    "ctaText": "Buy Now →",
+    "priceGhs": "GHS 80",
+    "checkoutUrl": "https://selar.com/m/M_Abdul_Somed",
+    "category": "sheets",
+    "description": "Track daily stock levels, automatic low-stock alerts, profit margins, and daily MoMo/cash sales without expensive monthly software.",
+    "badgeTone": "emerald",
+    "priceUsd": "",
+    "id": "inv-tracker",
+    "previewHighlights": [
+      "Automated Stock Reorder Alerts (Red/Amber/Green status)",
+      "Daily MTN MoMo, Telecel Cash & Physical Cash Reconciliation",
+      "Instant Gross & Net Profit Margin Calculator per SKU"
+    ],
+    "bullets": [
+      "Works offline in Excel & online in Google Sheets",
+      "Ideal for retail shops, pharmacies & mini-marts",
+      "Includes step-by-step setup guide"
+    ],
+    "image": "images/tracker-cover.svg?v=4",
+    "badge": "Excel & Google Sheets"
+  },
+  {
+    "title": "AI Product Growth & Ad Copy Agent",
+    "ctaText": "Launch Agent →",
+    "priceGhs": "GHS 150",
+    "checkoutUrl": "https://asm-growth-agent.streamlit.app/",
+    "category": "ai",
+    "description": "Research live buyer pain points in Ghana & globally, generate X threads, LinkedIn posts & SEO articles with UTM tracking links.",
+    "badgeTone": "sky",
+    "priceUsd": "",
+    "id": "growth-agent",
+    "previewHighlights": [
+      "Live Search Demand Discovery for Ghana (gl: gh) & Global Markets",
+      "Generates 3-Post X Threads, LinkedIn Authority Posts & WhatsApp Status Copy",
+      "Automatic UTM Attribution Links + Cloud Campaign Logging"
+    ],
+    "bullets": [
+      "Human-in-the-loop approval before posting",
+      "Localized for Ghana (GHS/MoMo) & Global buyers",
+      "Auto-logs campaigns to Google Sheets"
+    ],
+    "image": "images/agent-cover.svg?v=4",
+    "badge": "AI Agent & Automation"
+  },
+  {
+    "title": "AI & Spreadsheet Automation Playbook",
+    "ctaText": "Get Guide →",
+    "priceGhs": "GHS 50",
+    "checkoutUrl": "https://selar.com/m/M_Abdul_Somed",
+    "category": "ebook",
+    "description": "A practical handbook showing entrepreneurs, students, and freelancers how to turn simple spreadsheets and AI prompts into daily income.",
+    "badgeTone": "amber",
+    "priceUsd": "",
+    "id": "automation-playbook",
+    "previewHighlights": [
+      "25+ Ready-to-Use AI Prompts for Accounting, Sales & Operations",
+      "Step-by-Step Guide to Packaging & Selling Templates via Selar",
+      "Printable Cheat Sheets for Daily Business Workflows"
+    ],
+    "bullets": [
+      "Copy-and-paste business & productivity prompts",
+      "Pricing & selling digital products in Africa",
+      "Mobile-friendly PDF format"
+    ],
+    "image": "images/ebook-cover.svg?v=4",
+    "badge": "E-Book & Action Guide"
+  }
+]
