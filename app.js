@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://yjbfpdanyqnkozharony.supabase.co";
-const SUPABASE_ANON_KEY = "$anonKey = (Get-Clipboard).Trim() if (-not ($anonKey.StartsWith("eyJ") -or $anonKey.StartsWith("sb_publishable_"))) { Write-Host "STOP: Your clipboard does NOT contain a valid Supabase anon key! Copy ONLY the 'anon public' key from Supabase first." -ForegroundColor Red } else { $jsPath = "C:\Users\LENOVO\asm_storefront\app.js" $js = Get-Content $jsPath -Raw -Encoding UTF8 $js = $js -replace '(?m)^const SUPABASE_ANON_KEY = .*
+const SUPABASE_ANON_KEY = "";
 const STORE_URL = "https://selar.com/m/M_Abdul_Somed";
 const AGENCY_URL = "https://asm-agency-studio.streamlit.app/";
 
@@ -92,7 +92,7 @@ async function handleFreeKitSignup(e) {
     contact_email: email,
     status: "New"
   });
-  setTimeout(() => { window.open(STORE_URL + "?utm_source=" + encodeURIComponent(utmSource) + "&lead=" + encodeURIComponent(email), "_blank"); }, 600);
+  setTimeout(() => { window.location.assign(STORE_URL + "?utm_source=" + encodeURIComponent(utmSource) + "&lead=" + encodeURIComponent(email)); }, 600);
 }
 
 async function handleInquirySubmit(e) {
@@ -113,7 +113,7 @@ async function handleInquirySubmit(e) {
     status: "New"
   });
   fb.textContent = saved ? "Saved to ASM Cloud! Opening ASM Agency Studio..." : "Thank you, " + name + "! Opening ASM Agency Studio...";
-  setTimeout(() => { window.open(AGENCY_URL, "_blank"); }, 800);
+  setTimeout(() => { window.location.assign(AGENCY_URL); }, 800);
 }
 
 fetch("products.json?v=4").then(r => r.json()).then(data => { CATALOG = data; renderCatalog(CATALOG); });, "const SUPABASE_ANON_KEY = `"$anonKey`";" [System.IO.File]::WriteAllText($jsPath, $js, (New-Object System.Text.UTF8Encoding($false)))  Push-Location "C:\Users\LENOVO\asm_storefront" git add app.js git commit -m "Set valid Supabase public anon key in app.js" git push origin main Pop-Location Write-Host "Updated app.js with valid Supabase anon key and pushed to GitHub!" -ForegroundColor Green } ";
@@ -209,7 +209,7 @@ async function handleFreeKitSignup(e) {
     contact_email: email,
     status: "New"
   });
-  setTimeout(() => { window.open(STORE_URL + "?utm_source=" + encodeURIComponent(utmSource) + "&lead=" + encodeURIComponent(email), "_blank"); }, 600);
+  setTimeout(() => { window.location.assign(STORE_URL + "?utm_source=" + encodeURIComponent(utmSource) + "&lead=" + encodeURIComponent(email)); }, 600);
 }
 
 async function handleInquirySubmit(e) {
@@ -230,7 +230,7 @@ async function handleInquirySubmit(e) {
     status: "New"
   });
   fb.textContent = saved ? "Saved to ASM Cloud! Opening ASM Agency Studio..." : "Thank you, " + name + "! Opening ASM Agency Studio...";
-  setTimeout(() => { window.open(AGENCY_URL, "_blank"); }, 800);
+  setTimeout(() => { window.location.assign(AGENCY_URL); }, 800);
 }
 
 fetch("products.json?v=4").then(r => r.json()).then(data => { CATALOG = data; renderCatalog(CATALOG); });
