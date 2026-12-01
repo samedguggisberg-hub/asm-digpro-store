@@ -1,13 +1,13 @@
 [
   {
     "title": "Small Business Inventory & Sales Tracker",
-    "ctaText": "Buy Now →",
-    "priceGhs": "GHS 80",
+    "ctaText": "Buy Now \u2192",
+    "priceGhs": "GHS 35",
     "checkoutUrl": "https://selar.com/m/M_Abdul_Somed",
     "category": "sheets",
     "description": "Track daily stock levels, automatic low-stock alerts, profit margins, and daily MoMo/cash sales without expensive monthly software.",
     "badgeTone": "emerald",
-    "priceUsd": "$7",
+    "priceUsd": "$3",
     "id": "inv-tracker",
     "previewHighlights": [
       "Automated Stock Reorder Alerts (Red/Amber/Green status)",
@@ -24,7 +24,7 @@
   },
   {
     "title": "AI Product Growth & Ad Copy Agent",
-    "ctaText": "Launch Agent →",
+    "ctaText": "Launch Agent \u2192",
     "priceGhs": "GHS 150",
     "checkoutUrl": "https://asm-growth-agent.streamlit.app/",
     "category": "ai",
@@ -47,7 +47,7 @@
   },
   {
     "title": "AI & Spreadsheet Automation Playbook",
-    "ctaText": "Get Guide →",
+    "ctaText": "Get Guide \u2192",
     "priceGhs": "GHS 50",
     "checkoutUrl": "https://selar.com/m/M_Abdul_Somed",
     "category": "ebook",
