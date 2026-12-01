@@ -152,164 +152,54 @@
                class="px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
         <input id="inq-email" type="email" required placeholder="Your Reply Email Address"
                class="px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400" />
-        <select id="inq-topic"
-                class="md:col-span-2 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
-          <option value="Custom Excel / Google Sheets Template">Custom Excel / Google Sheets Template</option>
-          <option value="Custom AI Agent / Business Automation">Custom AI Agent / Business Automation</option>
-          <option value="Product Support / Download Question">Product Support / Download Question</option>
-Partnership / Bulk Licensing
-
-
-
-Protected inquiry routing • Replies sent to your email.
-
-Send Inquiry →
-
-
-𝕏 Follow on X
-
-
-🛍️ Selar Store
-
-
-💬 Chat on WhatsApp
-
-
-📈 Growth Agent
-
-
-🏢 Agency Studio
-
-© 2026 ASM DigPro • Built in Ghana. All rights reserved.
-const STORE_BASE = "https://selar." + "com";
-const STORE_PROFILE_PATH = "/m/M_Abdul_Somed";
-const GROWTH_AGENT_URL = "https://asm-growth-agent." + "streamlit.app/";
-const AGENCY_STUDIO_URL = "https://asm-agency-studio." + "streamlit.app/";
-const fullStoreUrl = STORE_BASE + STORE_PROFILE_PATH;
-const PRODUCTS = [
-{
-category: "sheets",
-badge: "Excel & Google Sheets",
-badgeClass: "bg-emerald-950 text-emerald-300 border-emerald-800",
-imageUrl: "images/tracker-cover.svg",
-title: "Small Business Inventory & Sales Tracker",
-description: "Track daily stock levels, automatic low-stock alerts, profit margins, and daily MoMo/cash sales without expensive monthly software.",
-bullets: [
-"Works offline in Excel & online in Google Sheets",
-"Ideal for retail shops, pharmacies & mini-marts",
-"Includes step-by-step setup guide"
-],
-priceGhs: "GHS 80",
-priceUsd: "$7",
-checkoutPath: STORE_PROFILE_PATH,
-ctaText: "Buy Now →",
-ctaClass: "bg-fuchsia-700 hover:bg-fuchsia-600 text-white"
-},
-{
-category: "ai",
-badge: "AI Agent & Automation",
-badgeClass: "bg-sky-950 text-sky-300 border-sky-800",
-imageUrl: "images/agent-cover.svg",
-title: "AI Product Growth & Ad Copy Agent",
-description: "Research live buyer pain points in Ghana & globally, generate X threads, LinkedIn posts & SEO articles with UTM tracking links.",
-bullets: [
-"Human-in-the-loop approval before posting",
-"Localized for Ghana (GHS/MoMo) & Global buyers",
-"Auto-logs campaigns to Google Sheets"
-],
-priceGhs: "GHS 150",
-priceUsd: "$12",
-externalUrl: GROWTH_AGENT_URL,
-ctaText: "Launch Agent →",
-ctaClass: "bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold"
-},
-{
-category: "ebook",
-badge: "E-Book & Action Guide",
-badgeClass: "bg-amber-950 text-amber-300 border-amber-800",
-imageUrl: "images/ebook-cover.svg",
-title: "AI & Spreadsheet Automation Playbook",
-description: "A practical handbook showing entrepreneurs, students, and freelancers how to turn simple spreadsheets and AI prompts into daily income.",
-bullets: [
-"Copy-and-paste business & productivity prompts",
-"Pricing & selling digital products in Africa",
-"Mobile-friendly PDF format"
-],
-priceGhs: "GHS 50",
-priceUsd: "$5",
-checkoutPath: STORE_PROFILE_PATH,
-ctaText: "Get Guide →",
-ctaClass: "bg-fuchsia-700 hover:bg-fuchsia-600 text-white"
-}
-];
-document.getElementById("nav-store-link").href = fullStoreUrl;
-document.getElementById("footer-store-link").href = fullStoreUrl;
-document.getElementById("footer-x-link").href = "https://x." + "com/M_Abdul_Somed";
-document.getElementById("footer-wa-link").href = fullStoreUrl;
-document.getElementById("footer-growth-link").href = GROWTH_AGENT_URL;
-document.getElementById("footer-agency-link").href = AGENCY_STUDIO_URL;
+        <select id="inq-topic" class="md:col-span-2 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400"><option value="Custom Excel / Google Sheets Template">Custom Excel / Google Sheets Template</option><option value="Custom AI Agent / Business Automation">Custom AI Agent / Business Automation</option><option value="Product Support / Download Question">Product Support / Download Question</option><option value="Partnership / Bulk Licensing">Partnership / Bulk Licensing</option></select>
+<textarea id="inq-message" rows="3" required placeholder="Describe what you need..." class="md:col-span-2 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400"></textarea>
+<div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3"><span class="text-xs text-slate-500">Protected inquiry routing &bull; Replies sent to your email.</span><button type="submit" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-sm transition">Send Inquiry &rarr;</button></div>
+</form>
+<p id="inq-feedback" class="mt-3 text-xs text-emerald-400 hidden"></p>
+</div>
+</section>
+<footer class="border-t border-slate-800 mt-10 py-8 text-center text-xs text-slate-400"><div class="flex flex-wrap justify-center items-center gap-3 mb-4"><a href="https://x.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-600 text-slate-200 transition">𝕏 Follow on X</a><a href="https://selar.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-fuchsia-950/70 border border-fuchsia-800/60 hover:border-fuchsia-600 text-fuchsia-200 transition">🛍️ Selar Store</a><a href="https://selar.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-800/60 hover:border-emerald-600 text-emerald-200 transition">💬 Chat on WhatsApp</a><a href="https://streamlit.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-950/70 border border-sky-800/60 hover:border-sky-600 text-sky-200 transition">📈 Growth Agent</a><a href="https://streamlit.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-950/70 border border-indigo-800/60 hover:border-indigo-600 text-indigo-200 transition">🏢 Agency Studio</a></div><p>&copy; 2026 ASM DigPro &bull; Built in Ghana. All rights reserved.</p></footer>
+<script>
+const STORE_URL = "https://selar.com";
+const AGENCY_URL = "https://streamlit.app";
 const params = new URLSearchParams(window.location.search);
 const utmSource = (params.get("utm_source") || "").replace(/[^a-zA-Z0-9_-]/g, "");
 if (utmSource) {
-const banner = document.getElementById("utm-banner");
-banner.textContent = "Welcome from " + utmSource + "!";
-banner.classList.remove("hidden");
-}
-function renderProducts() {
-const grid = document.getElementById("product-grid");
-grid.innerHTML = PRODUCTS.map(p => {
-const dest = p.externalUrl ? p.externalUrl : (STORE_BASE + p.checkoutPath);
-const bulletHtml = p.bullets.map(b => <li>&#10003; ${b}</li>).join("");
-return `
-
-
-
-${p.badge}
-${p.title}
-${p.description}
-${bulletHtml}
-Instant Access
-${p.priceGhs} / ${p.priceUsd}
-
-
-${p.ctaText}
-
-
-
-`;
-}).join("");
+  const banner = document.getElementById("utm-banner");
+  banner.textContent = "Welcome from " + utmSource + "!";
+  banner.classList.remove("hidden");
 }
 function filterProducts(category, btnEl) {
-document.querySelectorAll(".filter-btn").forEach(b => {
-b.className = "filter-btn bg-slate-800 text-slate-200 px-3 py-2 rounded-lg";
-});
-if (btnEl) {
-btnEl.className = "filter-btn bg-sky-500 text-slate-950 px-3 py-2 rounded-lg";
-}
-document.querySelectorAll(".product-card").forEach(card => {
-card.style.display = (category === "all" || card.dataset.category === category) ? "flex" : "none";
-});
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.className = "filter-btn bg-slate-800 text-slate-200 px-3 py-2 rounded-lg";
+  });
+  if (btnEl) {
+    btnEl.className = "filter-btn bg-sky-500 text-slate-950 px-3 py-2 rounded-lg";
+  }
+  document.querySelectorAll(".product-card").forEach(card => {
+    card.style.display = (category === "all" || card.dataset.category === category) ? "flex" : "none";
+  });
 }
 function handleFreeKitSignup(e) {
-e.preventDefault();
-const name = document.getElementById("lead-name").value.trim();
-const email = document.getElementById("lead-email").value.trim();
-const fb = document.getElementById("signup-feedback");
-const target = fullStoreUrl + "?utm_source=free_kit&lead=" + encodeURIComponent(email);
-fb.textContent = "Thank you, " + name + "! Opening your free starter download on Selar...";
-fb.classList.remove("hidden");
-setTimeout(() => { window.open(target, "_blank"); }, 700);
+  e.preventDefault();
+  const name = document.getElementById("lead-name").value.trim();
+  const email = document.getElementById("lead-email").value.trim();
+  const fb = document.getElementById("signup-feedback");
+  fb.textContent = "Thank you, " + name + "! Opening your free starter download on Selar...";
+  fb.classList.remove("hidden");
+  setTimeout(() => { window.open(STORE_URL + "?utm_source=free_kit&lead=" + encodeURIComponent(email), "_blank"); }, 700);
 }
 function handleInquirySubmit(e) {
-e.preventDefault();
-const name = document.getElementById("inq-name").value.trim();
-const email = document.getElementById("inq-email").value.trim();
-const topic = document.getElementById("inq-topic").value;
-const fb = document.getElementById("inq-feedback");
-fb.textContent = "Thank you, " + name + " (" + email + ")! Opening ASM Agency Studio for '" + topic + "'...";
-fb.classList.remove("hidden");
-setTimeout(() => { window.open(AGENCY_STUDIO_URL, "_blank"); }, 900);
+  e.preventDefault();
+  const name = document.getElementById("inq-name").value.trim();
+  const email = document.getElementById("inq-email").value.trim();
+  const topic = document.getElementById("inq-topic").value;
+  const fb = document.getElementById("inq-feedback");
+  fb.textContent = "Thank you, " + name + " (" + email + ")! Opening ASM Agency Studio for '" + topic + "'...";
+  fb.classList.remove("hidden");
+  setTimeout(() => { window.open(AGENCY_URL, "_blank"); }, 900);
 }
-renderProducts();
-
-
+</script>
+</body>
+</html>
