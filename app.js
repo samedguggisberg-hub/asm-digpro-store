@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://yjbfpdanyqnkozharony.supabase.co";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_PUBLIC_ANON_KEY_HERE";
+const SUPABASE_ANON_KEY = "$anonKey = (Get-Clipboard).Trim() $jsPath = "C:\Users\LENOVO\asm_storefront\app.js" $js = (Get-Content $jsPath -Raw -Encoding UTF8).Replace("PASTE_YOUR_SUPABASE_PUBLIC_ANON_KEY_HERE", $anonKey) [System.IO.File]::WriteAllText($jsPath, $js, (New-Object System.Text.UTF8Encoding($false)))  Push-Location "C:\Users\LENOVO\asm_storefront" git add app.js git commit -m "Add safe public anon key to app.js" git push origin main Pop-Location ";
 const STORE_URL = "https://selar.com/m/M_Abdul_Somed";
 const AGENCY_URL = "https://asm-agency-studio.streamlit.app/";
 
