@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://yjbfpdanyqnkozharony.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlqYmZwZGFueXFua296aGFyb255Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5NDcwMjk4MiwiZXhwIjoyMTEwMjc4OTgyfQ.lvkBHz1Lc6hC38GLZ1JLWVbIa1KePS6hhlZYh8ILeIE";
+const SUPABASE_ANON_KEY = ""; // Paste ONLY your public Supabase anon key here (never service_role)
 const STORE_URL = "https://selar.com/m/M_Abdul_Somed";
 const AGENCY_URL = "https://asm-agency-studio.streamlit.app/";
 
@@ -117,10 +117,6 @@ async function handleInquirySubmit(e) {
   setTimeout(() => { window.location.assign(AGENCY_URL); }, 800);
 }
 
-if (typeof renderProducts === "function" && Array.isArray(CATALOG) && CATALOG.length) {
-  renderProducts("all");
-}
-
-if (typeof renderProducts === "function" && Array.isArray(CATALOG) && CATALOG.length) {
-  renderProducts("all");
+if (typeof renderCatalog === "function" && Array.isArray(FALLBACK_CATALOG)) {
+  renderCatalog(FALLBACK_CATALOG);
 }
