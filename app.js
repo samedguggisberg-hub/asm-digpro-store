@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://yjbfpdanyqnkozharony.supabase.co";
-const SUPABASE_ANON_KEY = ""; // Paste ONLY your public Supabase anon key here (never service_role)
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlqYmZwZGFueXFua296aGFyb255Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3MDI5ODIsImV4cCI6MjExMDI3ODk4Mn0.rXE8PcDUgMw0GLONnrPtMHby5d8klc1TvW20F16ZiBs";
 const STORE_URL = "https://selar.com/m/M_Abdul_Somed";
 const AGENCY_URL = "https://asm-agency-studio.streamlit.app/";
 
