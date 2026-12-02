@@ -120,3 +120,7 @@ async function handleInquirySubmit(e) {
 if (typeof renderProducts === "function" && Array.isArray(CATALOG) && CATALOG.length) {
   renderProducts("all");
 }
+
+if (typeof renderProducts === "function" && Array.isArray(CATALOG) && CATALOG.length) {
+  renderProducts("all");
+}
