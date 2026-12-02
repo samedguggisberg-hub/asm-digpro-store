@@ -117,3 +117,6 @@ async function handleInquirySubmit(e) {
   setTimeout(() => { window.location.assign(AGENCY_URL); }, 800);
 }
 
+if (typeof renderProducts === "function" && Array.isArray(CATALOG) && CATALOG.length) {
+  renderProducts("all");
+}
