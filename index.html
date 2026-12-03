@@ -132,6 +132,51 @@
   </div>
 </section>
 <section id="faq" class="container-narrow section"><h2 style="text-align:center;margin:0 0 18px">Payment &amp; Instant Delivery</h2><div class="faq-grid"><div class="panel-dark"><h3 style="margin:0 0 6px">🇬🇭 Paying from Ghana</h3><p class="muted">Pay securely in GHS using MTN Mobile Money, Telecel Cash, AT Money, or local Visa/Mastercard on Selar.</p></div><div class="panel-dark"><h3 style="margin:0 0 6px">🌍 Paying Globally</h3><p class="muted">Pay in USD, GBP, EUR, or NGN via Stripe/Paystack cards with automatic email receipt and instant file download.</p></div></div></section>
+<section id="roi-calc" class="container-narrow section">
+  <div class="panel-dark" style="border:1px solid rgba(45,212,191,.35);border-radius:16px;padding:22px;">
+    <span class="badge">📊 Interactive Business ROI Calculator (Ghana &amp; Global)</span>
+    <h2 style="margin:10px 0 4px;">See How Much Time &amp; Revenue an AI Concierge Saves</h2>
+    <p class="muted" style="margin:0 0 16px;">Adjust your daily customer inquiries and average sale value to estimate monthly gains.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px;">
+      <div>
+        <label for="roi-msgs" style="font-weight:600;display:block;margin-bottom:6px;">Daily Customer Inquiries: <span id="roi-msgs-val" style="color:#5eead4;">25</span>/day</label>
+        <input id="roi-msgs" type="range" min="5" max="150" value="25" style="width:100%;" oninput="calcAsmRoi()" />
+      </div>
+      <div>
+        <label for="roi-order" style="font-weight:600;display:block;margin-bottom:6px;">Average Order / Booking (GHS): <span id="roi-order-val" style="color:#5eead4;">GHS 80</span></label>
+        <input id="roi-order" type="range" min="20" max="500" step="10" value="80" style="width:100%;" oninput="calcAsmRoi()" />
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;text-align:center;">
+      <div style="background:rgba(15,23,42,.85);padding:12px;border-radius:12px;border:1px solid rgba(148,163,184,.2);">
+        <div class="muted" style="font-size:.8rem;">Monthly Staff Hours Saved</div>
+        <div id="roi-hours" style="font-size:1.35rem;font-weight:800;color:#38bdf8;">54 hrs/mo</div>
+      </div>
+      <div style="background:rgba(15,23,42,.85);padding:12px;border-radius:12px;border:1px solid rgba(148,163,184,.2);">
+        <div class="muted" style="font-size:.8rem;">Extra Recovered Sales (15% faster reply)</div>
+        <div id="roi-rev" style="font-size:1.35rem;font-weight:800;color:#10b981;">+GHS 9,000/mo</div>
+      </div>
+      <div style="background:rgba(15,23,42,.85);padding:12px;border-radius:12px;border:1px solid rgba(148,163,184,.2);">
+        <div class="muted" style="font-size:.8rem;">Payback Period (Pro Suite GHS 2,500)</div>
+        <div id="roi-payback" style="font-size:1.35rem;font-weight:800;color:#fbbf24;">~9 days</div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+function calcAsmRoi(){
+  var m = parseInt(document.getElementById("roi-msgs").value, 10) || 25;
+  var o = parseInt(document.getElementById("roi-order").value, 10) || 80;
+  document.getElementById("roi-msgs-val").textContent = m;
+  document.getElementById("roi-order-val").textContent = "GHS " + o;
+  var hrs = Math.round((m * 4.3 * 30) / 60);
+  var rev = Math.round(m * 30 * 0.15 * o);
+  var days = Math.max(1, Math.round(2500 / Math.max(1, rev / 30)));
+  document.getElementById("roi-hours").textContent = hrs + " hrs/mo";
+  document.getElementById("roi-rev").textContent = "+GHS " + rev.toLocaleString() + "/mo";
+  document.getElementById("roi-payback").textContent = "~" + days + " days";
+}
+</script>
 <section id="contact" class="container-narrow section"><div class="panel-dark"><h2 style="margin:0 0 6px">📩 Contact ASM DigPro / Request a Custom Template or AI Agent</h2><p class="muted">Need a custom Excel/Google Sheets tracker, business automation, or bulk license? Send an inquiry below.</p>
 <form autocomplete="off" onsubmit="handleInquirySubmit(event)" class="form-grid"><div><label for="inq-name">Full Name</label><input id="inq-name" type="text" required placeholder="Your Full Name" /></div><div><label for="inq-email">Reply Email</label><input id="inq-email" type="email" required placeholder="Your Reply Email Address" /></div><div class="full-span"><label for="inq-topic">Request Category</label><select id="inq-topic"><option value="Custom Excel / Google Sheets Template">Custom Excel / Google Sheets Template</option><option value="Custom AI Agent / Business Automation">Custom AI Agent / Business Automation</option><option value="Product Support / Download Question">Product Support / Download Question</option><option value="Partnership / Bulk Licensing">Partnership / Bulk Licensing</option></select></div><div class="full-span"><label for="inq-message">Project Details</label><textarea id="inq-message" rows="3" required placeholder="Describe what you need..."></textarea></div><div class="full-span" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><span class="muted">Protected cloud lead routing &bull; Replies sent to your email.</span><button type="submit" class="btn btn-primary">Send Inquiry &rarr;</button></div></form>
 <p id="inq-feedback" role="status" aria-live="polite" class="status-msg hidden"></p>
