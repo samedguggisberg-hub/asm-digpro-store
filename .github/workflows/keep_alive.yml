@@ -11,9 +11,10 @@ jobs:
       - name: Ping ASM DigPro Streamlit Apps
         run: |
           for url in \
-            "https://streamlit.app" \
-            "https://streamlit.app" \
-            "https://streamlit.app"; do
+            "https://asm-digpro-store-demo.streamlit.app/" \
+            "https://asm-growth-agent.streamlit.app/" \
+            "https://asm-agency-studio.streamlit.app/" \
+            "https://asm-lead-engine.streamlit.app/"; do
             code=$(curl -s -o /dev/null -w "%{http_code}" -L "$url" || echo "000")
             echo "$url -> HTTP $code"
           done
