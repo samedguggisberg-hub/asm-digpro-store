@@ -1,0 +1,19 @@
+name: Keep Streamlit Apps Awake
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-apps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping ASM DigPro Streamlit Apps
+        run: |
+          for url in \
+            "https://streamlit.app" \
+            "https://streamlit.app" \
+            "https://streamlit.app"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L "$url" || echo "000")
+            echo "$url -> HTTP $code"
+          done
