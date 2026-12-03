@@ -35,7 +35,7 @@
         "offers": {
           "@type": "Offer",
           "priceCurrency": "GHS",
-          "price": "35.00",
+          "price": "30.00",
           "availability": "https://schema.org",
           "url": "https://selar.com"
         }
@@ -52,7 +52,7 @@
         "offers": {
           "@type": "Offer",
           "priceCurrency": "GHS",
-          "price": "150.00",
+          "price": "45.00",
           "availability": "https://schema.org",
           "url": "https://streamlit.app"
         }
@@ -68,7 +68,7 @@
         "offers": {
           "@type": "Offer",
           "priceCurrency": "GHS",
-          "price": "50.00",
+          "price": "25.00",
           "availability": "https://schema.org",
           "url": "https://selar.com"
         }
@@ -132,6 +132,26 @@
   </div>
 </section>
 <section id="faq" class="container-narrow section"><h2 style="text-align:center;margin:0 0 18px">Payment &amp; Instant Delivery</h2><div class="faq-grid"><div class="panel-dark"><h3 style="margin:0 0 6px">🇬🇭 Paying from Ghana</h3><p class="muted">Pay securely in GHS using MTN Mobile Money, Telecel Cash, AT Money, or local Visa/Mastercard on Selar.</p></div><div class="panel-dark"><h3 style="margin:0 0 6px">🌍 Paying Globally</h3><p class="muted">Pay in USD, GBP, EUR, or NGN via Stripe/Paystack cards with automatic email receipt and instant file download.</p></div></div></section>
+<section id="how-it-works" class="container-narrow section">
+  <div class="panel-dark" style="border:1px solid rgba(148,163,184,.22);border-radius:16px;padding:20px;">
+    <span class="badge">🧭 Simple 3-Step Workflow</span>
+    <h2 style="margin:8px 0 14px;">Easy to Start, Simple to Use Every Day</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
+      <div style="background:rgba(15,23,42,.75);padding:14px;border-radius:12px;border:1px solid rgba(45,212,191,.22);">
+        <strong style="color:#5eead4;">1. Pick What Fits Your Work</strong>
+        <p class="muted" style="margin:6px 0 0;font-size:.9rem;">Choose a ready Excel/Sheets tracker (GHS 30), the AI guide (GHS 25), or request a custom AI assistant.</p>
+      </div>
+      <div style="background:rgba(15,23,42,.75);padding:14px;border-radius:12px;border:1px solid rgba(45,212,191,.22);">
+        <strong style="color:#5eead4;">2. Pay Easily via MoMo or Card</strong>
+        <p class="muted" style="margin:6px 0 0;font-size:.9rem;">Instant checkout in Ghana Cedis (MTN MoMo / Telecel Cash) or USD card with immediate file access.</p>
+      </div>
+      <div style="background:rgba(15,23,42,.75);padding:14px;border-radius:12px;border:1px solid rgba(45,212,191,.22);">
+        <strong style="color:#5eead4;">3. Follow the Built-In Guide</strong>
+        <p class="muted" style="margin:6px 0 0;font-size:.9rem;">Every file includes sample data, locked formulas so nothing breaks, and a plain-English instruction tab.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="roi-calc" class="container-narrow section">
   <div class="panel-dark" style="border:1px solid rgba(45,212,191,.35);border-radius:16px;padding:22px;">
     <span class="badge">📊 Interactive Business ROI Calculator (Ghana &amp; Global)</span>
@@ -157,8 +177,8 @@
         <div id="roi-rev" style="font-size:1.35rem;font-weight:800;color:#10b981;">+GHS 9,000/mo</div>
       </div>
       <div style="background:rgba(15,23,42,.85);padding:12px;border-radius:12px;border:1px solid rgba(148,163,184,.2);">
-        <div class="muted" style="font-size:.8rem;">Payback Period (Pro Suite GHS 2,500)</div>
-        <div id="roi-payback" style="font-size:1.35rem;font-weight:800;color:#fbbf24;">~9 days</div>
+        <div class="muted" style="font-size:.8rem;">Payback Period (Full Setup GHS 650)</div>
+        <div id="roi-payback" style="font-size:1.35rem;font-weight:800;color:#fbbf24;">~2 days</div>
       </div>
     </div>
   </div>
@@ -171,7 +191,7 @@ function calcAsmRoi(){
   document.getElementById("roi-order-val").textContent = "GHS " + o;
   var hrs = Math.round((m * 4.3 * 30) / 60);
   var rev = Math.round(m * 30 * 0.15 * o);
-  var days = Math.max(1, Math.round(2500 / Math.max(1, rev / 30)));
+  var days = Math.max(1, Math.round(650 / Math.max(1, rev / 30)));
   document.getElementById("roi-hours").textContent = hrs + " hrs/mo";
   document.getElementById("roi-rev").textContent = "+GHS " + rev.toLocaleString() + "/mo";
   document.getElementById("roi-payback").textContent = "~" + days + " days";
