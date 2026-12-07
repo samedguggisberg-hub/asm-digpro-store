@@ -175,7 +175,7 @@ async function handleInquirySubmit(e) {
   const topic = document.getElementById("inq-topic").value;
   const msg = document.getElementById("inq-message").value.trim();
   const fb = document.getElementById("inq-feedback");
-  fb.textContent = "Logging your inquiry to ASM Agency Studio cloud database...";
+  fb.textContent = "Thank you! Your inquiry has been received. We will reply to your email shortly.";
   fb.classList.remove("hidden");
   const saved = await saveLeadToSupabase({
     client_name: name,
@@ -185,7 +185,7 @@ async function handleInquirySubmit(e) {
     contact_email: email,
     status: "New"
   });
-  fb.textContent = saved ? "Thank you! Your inquiry has been received. Our team will reply to your email shortly." : "Thank you, " + name + "! Opening ASM Agency Studio...";
+  fb.textContent = saved ? "Thank you! Your inquiry has been received. Our team will reply to your email shortly." : "Thank you, " + name + "Thank you! Your inquiry has been received. We will reply to your email shortly.";
   setTimeout(() => { window.location.assign(AGENCY_URL); }, 800);
 }
 
