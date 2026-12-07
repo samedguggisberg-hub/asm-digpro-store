@@ -18,14 +18,14 @@ jobs:
         run: |
           python - << 'EOF'
           from playwright.sync_api import sync_playwright
-          import time
 
-          urls = [
-              "https://streamlit.app",
-              "https://streamlit.app",
-              "https://streamlit.app",
-              "https://streamlit.app",
+          hosts = [
+              "asm-digpro-store-demo",
+              "asm-growth-agent",
+              "asm-agency-studio",
+              "asm-lead-engine",
           ]
+          urls = [f"https://{h}.streamlit.app/" for h in hosts]
 
           with sync_playwright() as p:
               browser = p.chromium.launch(headless=True)
