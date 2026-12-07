@@ -154,7 +154,7 @@ async function handleFreeKitSignup(e) {
   const name = document.getElementById("lead-name").value.trim();
   const email = document.getElementById("lead-email").value.trim();
   const fb = document.getElementById("signup-feedback");
-  fb.textContent = "Saving your free starter request & opening Selar download...";
+  fb.textContent = "Unlocking your Daily Business Cashflow Mini-Sheet...";
   fb.classList.remove("hidden");
   await saveLeadToSupabase({
     client_name: name,
@@ -164,7 +164,8 @@ async function handleFreeKitSignup(e) {
     contact_email: email,
     status: "New"
   });
-  setTimeout(() => { window.location.assign(STORE_URL + "?utm_source=" + encodeURIComponent(utmSource) + "&lead=" + encodeURIComponent(email)); }, 600);
+  fb.textContent = "✅ Unlocked! Check your email for your Daily Business Cashflow Mini-Sheet.";
+  if (e && e.target) { e.target.reset(); }
 }
 
 async function handleInquirySubmit(e) {
