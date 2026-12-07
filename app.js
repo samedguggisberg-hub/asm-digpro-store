@@ -1,3 +1,75 @@
+const ASM_FALLBACK_PRODUCTS = [
+  {
+    "id": "inv-tracker",
+    "title": "Small Business Inventory Tracker (4-in-1 Bundle)",
+    "badge": "Excel & Google Sheets",
+    "badgeTone": "emerald",
+    "priceGhs": "GHS 30",
+    "priceUsd": "$3",
+    "ctaText": "Buy on Selar →",
+    "checkoutUrl": "https://selar.com/asgdigpro",
+    "category": "sheets",
+    "image": "images/tracker-cover.svg?v=4",
+    "description": "4 ready-to-use trackers in one bundle: General Shop, Provisions & Food (with expiry alerts), Clothing & Shoes (size/color), and Phones & Electronics (serial/warranty).",
+    "previewHighlights": [
+      "4 Industry Editions Included: General Shop, Provisions & Food, Clothing & Shoes, Phones & Electronics",
+      "Auto Stock, Profit, Expiry Countdown & Red/Amber Restock Dashboard",
+      "Built-In Row-Check Error Catcher + Locked Formula Cells (300 Products / 3,000 Logs)"
+    ],
+    "bullets": [
+      "Works offline in Microsoft Excel & online in Google Sheets",
+      "Sample data + step-by-step 'How to use' tab included",
+      "One-time payment via MTN MoMo, Telecel Cash, or Card"
+    ]
+  },
+  {
+    "id": "growth-agent",
+    "title": "AI Product Growth & Ad Copy Agent",
+    "badge": "AI Marketing Helper",
+    "badgeTone": "sky",
+    "priceGhs": "GHS 45",
+    "priceUsd": "$4",
+    "ctaText": "Open Tool →",
+    "checkoutUrl": "https://asm-growth-agent.streamlit.app/",
+    "category": "ai",
+    "image": "images/agent-cover.svg?v=4",
+    "description": "A practical web helper that checks buyer search topics in Ghana or globally and drafts X, LinkedIn, WhatsApp Status, and blog copy with UTM tracking links.",
+    "previewHighlights": [
+      "Channel-Specific Copy Generator (X, LinkedIn, WhatsApp Status, Facebook, SEO)",
+      "Automatic UTM Link Builder for Tracking Which Post Brings Clicks",
+      "Localized for Ghana (MoMo/GHS) & Global Buyers"
+    ],
+    "bullets": [
+      "Honest, spam-free educational copy templates",
+      "Saves hours of daily social media caption writing",
+      "Browser-based — works on phone or laptop"
+    ]
+  },
+  {
+    "id": "automation-playbook",
+    "title": "AI & Spreadsheet Automation Playbook",
+    "badge": "Practical Guide",
+    "badgeTone": "amber",
+    "priceGhs": "GHS 25",
+    "priceUsd": "$2",
+    "ctaText": "Get Guide →",
+    "checkoutUrl": "https://selar.com/m/M_Abdul_Somed",
+    "category": "ebook",
+    "image": "images/ebook-cover.svg?v=4",
+    "description": "A clear, step-by-step handbook with copy-paste AI prompts and simple spreadsheet workflows for shop owners, students, and freelancers.",
+    "previewHighlights": [
+      "25+ Copy-and-Paste Prompts for Daily Sales, Stock & Customer Replies",
+      "Simple Guide to Organizing Shop Records Without Complex Software",
+      "Quick-Reference Checklists for Mobile & Desktop"
+    ],
+    "bullets": [
+      "Written in plain, practical everyday language",
+      "Affordable one-time download for students & SMEs",
+      "Mobile-friendly PDF format"
+    ]
+  }
+];
+
 const SUPABASE_URL = "https://yjbfpdanyqnkozharony.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlqYmZwZGFueXFua296aGFyb255Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3MDI5ODIsImV4cCI6MjExMDI3ODk4Mn0.rXE8PcDUgMw0GLONnrPtMHby5d8klc1TvW20F16ZiBs";
 const STORE_URL = "https://selar.com/m/M_Abdul_Somed";
