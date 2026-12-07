@@ -73,7 +73,6 @@ const ASM_FALLBACK_PRODUCTS = [
 const SUPABASE_URL = "https://yjbfpdanyqnkozharony.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlqYmZwZGFueXFua296aGFyb255Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3MDI5ODIsImV4cCI6MjExMDI3ODk4Mn0.rXE8PcDUgMw0GLONnrPtMHby5d8klc1TvW20F16ZiBs";
 const STORE_URL = "https://selar.com/m/M_Abdul_Somed";
-const AGENCY_URL = "https://asm-agency-studio.streamlit.app/";
 
 const params = new URLSearchParams(window.location.search);
 const utmSource = (params.get("utm_source") || "direct_storefront").replace(/[^a-zA-Z0-9_-]/g, "");
@@ -186,7 +185,7 @@ async function handleInquirySubmit(e) {
     status: "New"
   });
   fb.textContent = saved ? "Thank you! Your inquiry has been received. Our team will reply to your email shortly." : "Thank you, " + name + "Thank you! Your inquiry has been received. We will reply to your email shortly.";
-  setTimeout(() => { window.location.assign(AGENCY_URL); }, 800);
+  if (e && e.target) { e.target.reset(); }
 }
 
 if (typeof renderCatalog === "function" && Array.isArray(FALLBACK_CATALOG)) {
