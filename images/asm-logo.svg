@@ -1,0 +1,21 @@
+<svg xmlns="http://w3.org" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="asmBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="asmRing" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="asmBolt" x1="24" y1="16" x2="42" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#asmBg)" stroke="url(#asmRing)" stroke-width="3"/>
+  <path d="M22 25C22 19.5 26.5 15 32 15C37.5 15 42 19.5 42 25" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="15" y="24" width="34" height="26" rx="7" fill="#0b1120" stroke="#38bdf8" stroke-width="2.4"/>
+  <path d="M34.5 27L25.5 38.5H32.5L29.5 47L39 35.5H32L34.5 27Z" fill="url(#asmBolt)"/>
+</svg>
