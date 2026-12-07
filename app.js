@@ -164,7 +164,21 @@ async function handleFreeKitSignup(e) {
     contact_email: email,
     status: "New"
   });
-  fb.textContent = "✅ Unlocked! Check your email for your Daily Business Cashflow Mini-Sheet.";
+  const csvRows = [
+    "Date,Category,Description,Payment_Channel,Cash_In_GHS,Cash_Out_GHS,Net_Cashflow_GHS",
+    "2026-12-07,Sales,Daily Shop & MoMo Sales,MTN MoMo,850.00,0.00,850.00",
+    "2026-12-07,Inventory,Wholesale Stock Restock,Telecel Cash,0.00,320.00,-320.00",
+    "2026-12-07,Operations,Rider Delivery & Packaging,Cash,0.00,45.00,-45.00"
+  ].join("\n");
+  const blob = new Blob([csvRows], { type: "text/csv;charset=utf-8;" });
+  const dlUrl = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = dlUrl;
+  a.download = "ASM_Daily_Business_Cashflow_Mini_Sheet.csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  fb.innerHTML = "✅ Unlocked! Your <b>ASM_Daily_Business_Cashflow_Mini_Sheet.csv</b> is downloading now. <a href=\"" + dlUrl + "\" download=\"ASM_Daily_Business_Cashflow_Mini_Sheet.csv\" style=\"color:#34d399;text-decoration:underline;font-weight:700;margin-left:6px;\">Click here if download didn't start</a>";
   if (e && e.target) { e.target.reset(); }
 }
 
