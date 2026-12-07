@@ -185,7 +185,7 @@ async function handleInquirySubmit(e) {
     contact_email: email,
     status: "New"
   });
-  fb.textContent = saved ? "Saved to ASM Cloud! Opening ASM Agency Studio..." : "Thank you, " + name + "! Opening ASM Agency Studio...";
+  fb.textContent = saved ? "Thank you! Your inquiry has been received. Our team will reply to your email shortly." : "Thank you, " + name + "! Opening ASM Agency Studio...";
   setTimeout(() => { window.location.assign(AGENCY_URL); }, 800);
 }
 
