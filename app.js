@@ -1,75 +1,3 @@
-const ASM_FALLBACK_PRODUCTS = [
-  {
-    "id": "inv-tracker",
-    "title": "Small Business Inventory Tracker (4-in-1 Bundle)",
-    "badge": "Excel & Google Sheets",
-    "badgeTone": "emerald",
-    "priceGhs": "GHS 30",
-    "priceUsd": "$3",
-    "ctaText": "Buy on Selar →",
-    "checkoutUrl": "https://selar.com/asgdigpro",
-    "category": "sheets",
-    "image": "images/tracker-cover.svg?v=4",
-    "description": "4 ready-to-use trackers in one bundle: General Shop, Provisions & Food (with expiry alerts), Clothing & Shoes (size/color), and Phones & Electronics (serial/warranty).",
-    "previewHighlights": [
-      "4 Industry Editions Included: General Shop, Provisions & Food, Clothing & Shoes, Phones & Electronics",
-      "Auto Stock, Profit, Expiry Countdown & Red/Amber Restock Dashboard",
-      "Built-In Row-Check Error Catcher + Locked Formula Cells (300 Products / 3,000 Logs)"
-    ],
-    "bullets": [
-      "Works offline in Microsoft Excel & online in Google Sheets",
-      "Sample data + step-by-step 'How to use' tab included",
-      "One-time payment via MTN MoMo, Telecel Cash, or Card"
-    ]
-  },
-  {
-    "id": "growth-agent",
-    "title": "AI Product Growth & Ad Copy Agent",
-    "badge": "AI Marketing Helper",
-    "badgeTone": "sky",
-    "priceGhs": "GHS 45",
-    "priceUsd": "$4",
-    "ctaText": "Open Tool →",
-    "checkoutUrl": "https://asm-growth-agent.streamlit.app/",
-    "category": "ai",
-    "image": "images/agent-cover.svg?v=4",
-    "description": "A practical web helper that checks buyer search topics in Ghana or globally and drafts X, LinkedIn, WhatsApp Status, and blog copy with UTM tracking links.",
-    "previewHighlights": [
-      "Channel-Specific Copy Generator (X, LinkedIn, WhatsApp Status, Facebook, SEO)",
-      "Automatic UTM Link Builder for Tracking Which Post Brings Clicks",
-      "Localized for Ghana (MoMo/GHS) & Global Buyers"
-    ],
-    "bullets": [
-      "Honest, spam-free educational copy templates",
-      "Saves hours of daily social media caption writing",
-      "Browser-based — works on phone or laptop"
-    ]
-  },
-  {
-    "id": "automation-playbook",
-    "title": "AI & Spreadsheet Automation Playbook",
-    "badge": "Practical Guide",
-    "badgeTone": "amber",
-    "priceGhs": "GHS 25",
-    "priceUsd": "$2",
-    "ctaText": "Get Guide →",
-    "checkoutUrl": "https://selar.com/m/M_Abdul_Somed",
-    "category": "ebook",
-    "image": "images/ebook-cover.svg?v=4",
-    "description": "A clear, step-by-step handbook with copy-paste AI prompts and simple spreadsheet workflows for shop owners, students, and freelancers.",
-    "previewHighlights": [
-      "25+ Copy-and-Paste Prompts for Daily Sales, Stock & Customer Replies",
-      "Simple Guide to Organizing Shop Records Without Complex Software",
-      "Quick-Reference Checklists for Mobile & Desktop"
-    ],
-    "bullets": [
-      "Written in plain, practical everyday language",
-      "Affordable one-time download for students & SMEs",
-      "Mobile-friendly PDF format"
-    ]
-  }
-];
-
 const SUPABASE_URL = "https://yjbfpdanyqnkozharony.supabase.co";
 const LEAD_ENDPOINT = `${SUPABASE_URL}/functions/v1/submit-lead`;
 const STORE_URL = "https://selar.com/m/M_Abdul_Somed";
@@ -82,8 +10,7 @@ if (params.get("utm_source")) {
   banner.classList.remove("hidden");
 }
 
-const FALLBACK_CATALOG = [{"title": "Small Business Inventory & Sales Tracker", "ctaText": "Buy Now →", "priceGhs": "GHS 35", "checkoutUrl": "https://selar.com/m/M_Abdul_Somed", "category": "sheets", "description": "Track daily stock levels, automatic low-stock alerts, profit margins, and daily MoMo/cash sales without expensive monthly software.", "badgeTone": "emerald", "priceUsd": "$3", "id": "inv-tracker", "previewHighlights": ["Automated Stock Reorder Alerts (Red/Amber/Green status)", "Daily MTN MoMo, Telecel Cash & Physical Cash Reconciliation", "Instant Gross & Net Profit Margin Calculator per SKU"], "bullets": ["Works offline in Excel & online in Google Sheets", "Ideal for retail shops, pharmacies & mini-marts", "Includes step-by-step setup guide"], "image": "images/tracker-cover.svg?v=4", "badge": "Excel & Google Sheets"}, {"title": "AI Product Growth & Ad Copy Agent", "ctaText": "Launch Agent →", "priceGhs": "GHS 150", "checkoutUrl": "https://asm-growth-agent.streamlit.app/", "category": "ai", "description": "Research live buyer pain points in Ghana & globally, generate X threads, LinkedIn posts & SEO articles with UTM tracking links.", "badgeTone": "sky", "priceUsd": "$12", "id": "growth-agent", "previewHighlights": ["Live Search Demand Discovery for Ghana (gl: gh) & Global Markets", "Generates 3-Post X Threads, LinkedIn Authority Posts & WhatsApp Status Copy", "Automatic UTM Attribution Links + Cloud Campaign Logging"], "bullets": ["Human-in-the-loop approval before posting", "Localized for Ghana (GHS/MoMo) & Global buyers", "Auto-logs campaigns to Google Sheets"], "image": "images/agent-cover.svg?v=4", "badge": "AI Agent & Automation"}, {"title": "AI & Spreadsheet Automation Playbook", "ctaText": "Get Guide →", "priceGhs": "GHS 50", "checkoutUrl": "https://selar.com/m/M_Abdul_Somed", "category": "ebook", "description": "A practical handbook showing entrepreneurs, students, and freelancers how to turn simple spreadsheets and AI prompts into daily income.", "badgeTone": "amber", "priceUsd": "$5", "id": "automation-playbook", "previewHighlights": ["25+ Ready-to-Use AI Prompts for Accounting, Sales & Operations", "Step-by-Step Guide to Packaging & Selling Templates via Selar", "Printable Cheat Sheets for Daily Business Workflows"], "bullets": ["Copy-and-paste business & productivity prompts", "Pricing & selling digital products in Africa", "Mobile-friendly PDF format"], "image": "images/ebook-cover.svg?v=4", "badge": "E-Book & Action Guide"}];
-let CATALOG = ASM_FALLBACK_PRODUCTS;
+let CATALOG = [];
 
 async function saveLeadToSupabase(payload) {
   try {
@@ -110,6 +37,39 @@ function safeWebUrl(value) {
   }
 }
 
+function updateProductSchema() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "ASM DigPro Digital Templates & AI Agents",
+    "url": "https://samedguggisberg-hub.github.io/asm-digpro-store/",
+    "itemListElement": CATALOG.map((product, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": product.category === "ai" ? "SoftwareApplication" : "Product",
+        "name": product.title,
+        "description": product.description,
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "GHS",
+          "price": product.priceGhs.replace(/[^\d.]/g, ""),
+          "availability": "https://schema.org/InStock",
+          "url": safeWebUrl(product.checkoutUrl)
+        }
+      }
+    }))
+  };
+  let script = document.getElementById("product-schema");
+  if (!script) {
+    script = document.createElement("script");
+    script.id = "product-schema";
+    script.type = "application/ld+json";
+    document.head.appendChild(script);
+  }
+  script.textContent = JSON.stringify(schema);
+}
+
 function openPreview(productId) {
   const item = CATALOG.find(p => p.id === productId);
   if (!item) return;
@@ -130,7 +90,7 @@ function openPreview(productId) {
 
 function renderCatalog(items) {
   const grid = document.getElementById("product-grid");
-  document.getElementById("product-count").textContent = "Showing " + items.length + " of " + CATALOG.length + " digital systems";
+  document.getElementById("product-count").textContent = `Showing ${items.length} of ${CATALOG.length} digital systems`;
   grid.replaceChildren();
   for (const product of items) {
     const article = document.createElement("article");
@@ -173,10 +133,13 @@ function renderCatalog(items) {
     const footer = document.createElement("div");
     footer.className = "card-footer";
     const price = document.createElement("div");
-    price.innerHTML = '<span class="muted" style="display:block;font-size:0.72rem;">Instant Access</span>';
+    const accessLabel = document.createElement("span");
+    accessLabel.className = "muted instant-access-label";
+    accessLabel.textContent = "Instant Access";
     const priceValue = document.createElement("span");
     priceValue.className = "price";
     priceValue.textContent = product.priceGhs + " / " + product.priceUsd;
+    price.appendChild(accessLabel);
     price.appendChild(priceValue);
     footer.appendChild(price);
 
@@ -212,26 +175,28 @@ function filterProducts(category, btnEl) {
 }
 
 async function loadCatalog() {
-  let loaded = false;
   try {
     const response = await fetch("products.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`Catalog request failed (${response.status}).`);
     const products = await response.json();
     if (!Array.isArray(products) || !products.every(p =>
       p && typeof p.id === "string" && typeof p.title === "string" &&
-      Array.isArray(p.bullets) && Array.isArray(p.previewHighlights)
+      typeof p.badge === "string" && typeof p.priceGhs === "string" &&
+      typeof p.priceUsd === "string" && typeof p.ctaText === "string" &&
+      typeof p.checkoutUrl === "string" && typeof p.category === "string" &&
+      typeof p.image === "string" && typeof p.description === "string" &&
+      Array.isArray(p.bullets) && p.bullets.every(text => typeof text === "string") &&
+      Array.isArray(p.previewHighlights) && p.previewHighlights.every(text => typeof text === "string")
     )) {
       throw new Error("Catalog data has an invalid shape.");
     }
     CATALOG = products;
-    loaded = true;
+    updateProductSchema();
+    filterProducts("all", document.querySelector(".filter-btn[aria-pressed='true']"));
   } catch (error) {
-    console.error("Could not load products.json; using the built-in catalog.", error);
-  }
-  filterProducts("all", document.querySelector(".filter-btn[aria-pressed='true']"));
-  if (!loaded) {
-    document.getElementById("product-count").textContent =
-      "Showing the saved catalog copy; live catalog could not be loaded.";
+    console.error("Could not load products.json.", error);
+    const count = document.getElementById("product-count");
+    count.textContent = "The product catalog could not be loaded. Please refresh the page to try again.";
   }
 }
 
@@ -302,5 +267,32 @@ async function handleInquirySubmit(e) {
     : "We couldn't save your inquiry. Please try again or contact us directly.";
   if (saved && e.currentTarget) e.currentTarget.reset();
 }
+
+function updateRoiEstimate() {
+  const messages = Number.parseInt(document.getElementById("roi-msgs").value, 10) || 25;
+  const orderValue = Number.parseInt(document.getElementById("roi-order").value, 10) || 80;
+  document.getElementById("roi-msgs-val").textContent = messages;
+  document.getElementById("roi-order-val").textContent = `GHS ${orderValue}`;
+  const hoursSaved = Math.round((messages * 4.3 * 30) / 60);
+  const recoveredSales = Math.round(messages * 30 * 0.15 * orderValue);
+  const paybackDays = Math.max(1, Math.round(650 / Math.max(1, recoveredSales / 30)));
+  document.getElementById("roi-hours").textContent = `${hoursSaved} hrs/mo`;
+  document.getElementById("roi-rev").textContent = `+GHS ${recoveredSales.toLocaleString()}/mo`;
+  document.getElementById("roi-payback").textContent = `~${paybackDays} days`;
+}
+
+document.querySelector(".filters").addEventListener("click", event => {
+  const button = event.target instanceof Element
+    ? event.target.closest(".filter-btn")
+    : null;
+  if (button) filterProducts(button.dataset.category, button);
+});
+document.getElementById("free-kit-form").addEventListener("submit", handleFreeKitSignup);
+document.getElementById("inquiry-form").addEventListener("submit", handleInquirySubmit);
+document.getElementById("roi-msgs").addEventListener("input", updateRoiEstimate);
+document.getElementById("roi-order").addEventListener("input", updateRoiEstimate);
+document.getElementById("modal-close").addEventListener("click", () => {
+  document.getElementById("preview-modal").close();
+});
 
 loadCatalog();

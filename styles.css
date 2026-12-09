@@ -111,3 +111,76 @@ img, svg, video, iframe {
     padding-bottom: 76px;
   }
 }
+
+.brand-mark { vertical-align:middle; margin-right:8px; border-radius:7px; flex-shrink:0; display:inline-block; }
+.nav-demo-btn { padding:8px 14px; font-size:0.85rem; border-color:#0d9488; color:#5eead4 !important; }
+.hero-description { font-size:1.05rem; max-width:540px; margin:12px 0 20px; }
+.hero-actions { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.hero-demo-btn { border-color:#0d9488; color:#5eead4; }
+.utm-banner { margin-top:12px; }
+.mockup-label { font-family:monospace; font-size:0.75rem; }
+.dot-red { background:#f43f5e; }
+.dot-amber { background:#fbbf24; }
+.dot-green { background:#34d399; }
+.kpi-sales { color:#34d399; }
+.kpi-stock { color:#38bdf8; }
+.kpi-margin { color:#e879f9; }
+.bar-row { display:flex; justify-content:space-between; }
+.status-active { color:#6ee7b7; }
+.status-ready { color:#7dd3fc; }
+.progress-last { margin-bottom:0; }
+.instant-access-label { display:block; font-size:0.72rem; }
+.panel-center { text-align:center; }
+.free-kit-title { margin:0; }
+.free-kit-description { max-width:560px; margin:8px auto 0; }
+.lead-name-field { flex:1; min-width:190px; text-align:left; }
+.lead-email-field { flex:1; min-width:210px; text-align:left; }
+.form-submit { align-self:flex-end; }
+.honeypot { position:absolute !important; left:-10000px !important; width:1px !important; height:1px !important; overflow:hidden !important; }
+.proof-heading { text-align:center; margin-bottom:16px; }
+.proof-title { margin:10px 0 4px; }
+.proof-description { margin:0; }
+.proof-quote { margin:0 0 8px; font-style:italic; }
+.proof-attribution { font-size:0.85rem; }
+.section-title-centered { text-align:center; margin:0 0 18px; }
+.faq-title { margin:0 0 6px; }
+.how-it-works-panel { border:1px solid rgba(148,163,184,.22); border-radius:16px; padding:20px; }
+.how-it-works-title { margin:8px 0 14px; }
+.workflow-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+.workflow-card { background:rgba(15,23,42,.75); padding:14px; border-radius:12px; border:1px solid rgba(45,212,191,.22); }
+.workflow-step { color:#5eead4; }
+.workflow-description { margin:6px 0 0; font-size:.9rem; }
+.roi-panel { border:1px solid rgba(45,212,191,.35); border-radius:16px; padding:22px; }
+.roi-title { margin:10px 0 4px; }
+.roi-description { margin:0 0 16px; }
+.roi-input-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-bottom:16px; }
+.roi-label { font-weight:600; }
+.roi-value { color:#5eead4; }
+.roi-slider { width:100%; }
+.roi-results { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; text-align:center; }
+.roi-result-card { background:rgba(15,23,42,.85); padding:12px; border-radius:12px; border:1px solid rgba(148,163,184,.2); }
+.roi-result-label { font-size:.8rem; }
+.roi-hours, .roi-revenue, .roi-payback { font-size:1.35rem; font-weight:800; }
+.roi-hours { color:#38bdf8; }
+.roi-revenue { color:#10b981; }
+.roi-payback { color:#fbbf24; }
+.contact-title { margin:0 0 6px; }
+.inquiry-actions { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.dialog-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.dialog-header h3 { margin:0; }
+.dialog-image { width:100%; height:200px; object-fit:cover; border-radius:12px; border:1px solid #334155; margin-bottom:14px; }
+.dialog-highlights { padding-left:18px; color:#cbd5e1; font-size:0.9rem; margin-bottom:18px; }
+.dialog-actions { display:flex; justify-content:flex-end; }
+.asm-mobile-bar { display:none; }
+@media (max-width:768px) {
+  body { padding-bottom:112px; }
+  .asm-mobile-bar {
+    position:fixed; bottom:0; left:0; right:0; z-index:999; display:grid;
+    grid-template-columns:1fr; gap:6px; padding:8px 12px;
+    background:rgba(15,23,42,.96); border-top:1px solid rgba(45,212,191,.35);
+    backdrop-filter:blur(10px);
+  }
+  .asm-mobile-bar a { text-align:center; padding:8px; border-radius:10px; font-weight:700; font-size:.86rem; text-decoration:none; }
+}
+.mobile-action-products { background:#10b981; color:#052e16; }
+.mobile-action-demo { background:#0f172a; color:#5eead4; border:1px solid #0d9488; }
