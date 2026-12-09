@@ -71,7 +71,7 @@ const ASM_FALLBACK_PRODUCTS = [
 ];
 
 const SUPABASE_URL = "https://yjbfpdanyqnkozharony.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlqYmZwZGFueXFua296aGFyb255Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3MDI5ODIsImV4cCI6MjExMDI3ODk4Mn0.rXE8PcDUgMw0GLONnrPtMHby5d8klc1TvW20F16ZiBs";
+const LEAD_ENDPOINT = `${SUPABASE_URL}/functions/v1/submit-lead`;
 const STORE_URL = "https://selar.com/m/M_Abdul_Somed";
 
 const params = new URLSearchParams(window.location.search);
@@ -83,24 +83,30 @@ if (params.get("utm_source")) {
 }
 
 const FALLBACK_CATALOG = [{"title": "Small Business Inventory & Sales Tracker", "ctaText": "Buy Now →", "priceGhs": "GHS 35", "checkoutUrl": "https://selar.com/m/M_Abdul_Somed", "category": "sheets", "description": "Track daily stock levels, automatic low-stock alerts, profit margins, and daily MoMo/cash sales without expensive monthly software.", "badgeTone": "emerald", "priceUsd": "$3", "id": "inv-tracker", "previewHighlights": ["Automated Stock Reorder Alerts (Red/Amber/Green status)", "Daily MTN MoMo, Telecel Cash & Physical Cash Reconciliation", "Instant Gross & Net Profit Margin Calculator per SKU"], "bullets": ["Works offline in Excel & online in Google Sheets", "Ideal for retail shops, pharmacies & mini-marts", "Includes step-by-step setup guide"], "image": "images/tracker-cover.svg?v=4", "badge": "Excel & Google Sheets"}, {"title": "AI Product Growth & Ad Copy Agent", "ctaText": "Launch Agent →", "priceGhs": "GHS 150", "checkoutUrl": "https://asm-growth-agent.streamlit.app/", "category": "ai", "description": "Research live buyer pain points in Ghana & globally, generate X threads, LinkedIn posts & SEO articles with UTM tracking links.", "badgeTone": "sky", "priceUsd": "$12", "id": "growth-agent", "previewHighlights": ["Live Search Demand Discovery for Ghana (gl: gh) & Global Markets", "Generates 3-Post X Threads, LinkedIn Authority Posts & WhatsApp Status Copy", "Automatic UTM Attribution Links + Cloud Campaign Logging"], "bullets": ["Human-in-the-loop approval before posting", "Localized for Ghana (GHS/MoMo) & Global buyers", "Auto-logs campaigns to Google Sheets"], "image": "images/agent-cover.svg?v=4", "badge": "AI Agent & Automation"}, {"title": "AI & Spreadsheet Automation Playbook", "ctaText": "Get Guide →", "priceGhs": "GHS 50", "checkoutUrl": "https://selar.com/m/M_Abdul_Somed", "category": "ebook", "description": "A practical handbook showing entrepreneurs, students, and freelancers how to turn simple spreadsheets and AI prompts into daily income.", "badgeTone": "amber", "priceUsd": "$5", "id": "automation-playbook", "previewHighlights": ["25+ Ready-to-Use AI Prompts for Accounting, Sales & Operations", "Step-by-Step Guide to Packaging & Selling Templates via Selar", "Printable Cheat Sheets for Daily Business Workflows"], "bullets": ["Copy-and-paste business & productivity prompts", "Pricing & selling digital products in Africa", "Mobile-friendly PDF format"], "image": "images/ebook-cover.svg?v=4", "badge": "E-Book & Action Guide"}];
-let CATALOG = FALLBACK_CATALOG;
+let CATALOG = ASM_FALLBACK_PRODUCTS;
 
 async function saveLeadToSupabase(payload) {
-  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return false;
   try {
-    const res = await fetch(SUPABASE_URL + "/rest/v1/agency_leads", {
+    const res = await fetch(LEAD_ENDPOINT, {
       method: "POST",
       headers: {
-        "apikey": SUPABASE_ANON_KEY,
-        "Authorization": "Bearer " + SUPABASE_ANON_KEY,
-        "Content-Type": "application/json",
-        "Prefer": "return=minimal"
+        "Content-Type": "application/json"
       },
       body: JSON.stringify(payload)
     });
     return res.ok;
-  } catch (_) {
+  } catch (error) {
+    console.error("Could not submit storefront lead.", error);
     return false;
+  }
+}
+
+function safeWebUrl(value) {
+  try {
+    const url = new URL(value, window.location.href);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch {
+    return "";
   }
 }
 
@@ -108,10 +114,16 @@ function openPreview(productId) {
   const item = CATALOG.find(p => p.id === productId);
   if (!item) return;
   document.getElementById("modal-title").textContent = item.title + " — Inside Preview";
-  document.getElementById("modal-img").src = item.image;
+  document.getElementById("modal-img").src = safeWebUrl(item.image);
   document.getElementById("modal-img").alt = item.title;
-  document.getElementById("modal-highlights").innerHTML = item.previewHighlights.map(h => "<li>&#10003; " + h + "</li>").join("");
-  document.getElementById("modal-cta").href = item.checkoutUrl;
+  const highlights = document.getElementById("modal-highlights");
+  highlights.replaceChildren();
+  item.previewHighlights.forEach(highlight => {
+    const li = document.createElement("li");
+    li.textContent = "✓ " + highlight;
+    highlights.appendChild(li);
+  });
+  document.getElementById("modal-cta").href = safeWebUrl(item.checkoutUrl);
   document.getElementById("modal-cta").textContent = item.ctaText + " (" + item.priceGhs + " / " + item.priceUsd + ")";
   document.getElementById("preview-modal").showModal();
 }
@@ -119,34 +131,108 @@ function openPreview(productId) {
 function renderCatalog(items) {
   const grid = document.getElementById("product-grid");
   document.getElementById("product-count").textContent = "Showing " + items.length + " of " + CATALOG.length + " digital systems";
-  grid.innerHTML = items.map(p => {
-    const badgeCls = "badge badge-" + (p.badgeTone || "sky");
-    const ctaCls = p.category === "ai" ? "btn btn-primary" : "btn btn-fuchsia";
-    const bullets = p.bullets.map(b => "<li>&#10003; " + b + "</li>").join("");
-    return '<article class="card" data-category="' + p.category + '">' +
-      '<div>' +
-        '<img src="' + p.image + '" alt="' + p.title + '" width="800" height="450" loading="lazy" />' +
-        '<span class="' + badgeCls + '">' + p.badge + '</span>' +
-        '<h3>' + p.title + '</h3>' +
-        '<p>' + p.description + '</p>' +
-        '<ul>' + bullets + '</ul>' +
-      '</div>' +
-      '<div class="card-footer">' +
-        '<div><span class="muted" style="display:block;font-size:0.72rem;">Instant Access</span>' +
-        '<span class="price">' + p.priceGhs + ' <small>/ ' + p.priceUsd + '</small></span></div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '<button type="button" class="btn btn-ghost" onclick="openPreview(\'' + p.id + '\')">Preview</button>' +
-          '<a href="' + p.checkoutUrl + '" target="_blank" rel="noopener noreferrer" class="' + ctaCls + '">' + p.ctaText + '</a>' +
-        '</div>' +
-      '</div>' +
-    '</article>';
-  }).join("");
+  grid.replaceChildren();
+  for (const product of items) {
+    const article = document.createElement("article");
+    article.className = "card";
+    article.dataset.category = product.category;
+
+    const details = document.createElement("div");
+    const image = document.createElement("img");
+    image.src = safeWebUrl(product.image);
+    image.alt = product.title;
+    image.width = 800;
+    image.height = 450;
+    image.loading = "lazy";
+    details.appendChild(image);
+
+    const badge = document.createElement("span");
+    const badgeTone = ["emerald", "sky", "amber"].includes(product.badgeTone)
+      ? product.badgeTone
+      : "sky";
+    badge.className = `badge badge-${badgeTone}`;
+    badge.textContent = product.badge;
+    details.appendChild(badge);
+
+    const title = document.createElement("h3");
+    title.textContent = product.title;
+    details.appendChild(title);
+    const description = document.createElement("p");
+    description.textContent = product.description;
+    details.appendChild(description);
+
+    const bullets = document.createElement("ul");
+    for (const text of product.bullets) {
+      const li = document.createElement("li");
+      li.textContent = "✓ " + text;
+      bullets.appendChild(li);
+    }
+    details.appendChild(bullets);
+    article.appendChild(details);
+
+    const footer = document.createElement("div");
+    footer.className = "card-footer";
+    const price = document.createElement("div");
+    price.innerHTML = '<span class="muted" style="display:block;font-size:0.72rem;">Instant Access</span>';
+    const priceValue = document.createElement("span");
+    priceValue.className = "price";
+    priceValue.textContent = product.priceGhs + " / " + product.priceUsd;
+    price.appendChild(priceValue);
+    footer.appendChild(price);
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+    const preview = document.createElement("button");
+    preview.type = "button";
+    preview.className = "btn btn-ghost";
+    preview.textContent = "Preview";
+    preview.addEventListener("click", () => openPreview(product.id));
+    actions.appendChild(preview);
+
+    const checkoutUrl = safeWebUrl(product.checkoutUrl);
+    if (checkoutUrl) {
+      const checkout = document.createElement("a");
+      checkout.href = checkoutUrl;
+      checkout.target = "_blank";
+      checkout.rel = "noopener noreferrer";
+      checkout.className = product.category === "ai" ? "btn btn-primary" : "btn btn-fuchsia";
+      checkout.textContent = product.ctaText;
+      actions.appendChild(checkout);
+    }
+    footer.appendChild(actions);
+    article.appendChild(footer);
+    grid.appendChild(article);
+  }
 }
 
 function filterProducts(category, btnEl) {
   document.querySelectorAll(".filter-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
   if (btnEl) btnEl.setAttribute("aria-pressed", "true");
   renderCatalog(category === "all" ? CATALOG : CATALOG.filter(p => p.category === category));
+}
+
+async function loadCatalog() {
+  let loaded = false;
+  try {
+    const response = await fetch("products.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error(`Catalog request failed (${response.status}).`);
+    const products = await response.json();
+    if (!Array.isArray(products) || !products.every(p =>
+      p && typeof p.id === "string" && typeof p.title === "string" &&
+      Array.isArray(p.bullets) && Array.isArray(p.previewHighlights)
+    )) {
+      throw new Error("Catalog data has an invalid shape.");
+    }
+    CATALOG = products;
+    loaded = true;
+  } catch (error) {
+    console.error("Could not load products.json; using the built-in catalog.", error);
+  }
+  filterProducts("all", document.querySelector(".filter-btn[aria-pressed='true']"));
+  if (!loaded) {
+    document.getElementById("product-count").textContent =
+      "Showing the saved catalog copy; live catalog could not be loaded.";
+  }
 }
 
 async function handleFreeKitSignup(e) {
@@ -156,13 +242,14 @@ async function handleFreeKitSignup(e) {
   const fb = document.getElementById("signup-feedback");
   fb.textContent = "Unlocking your Daily Business Cashflow Mini-Sheet...";
   fb.classList.remove("hidden");
-  await saveLeadToSupabase({
+  const saved = await saveLeadToSupabase({
     client_name: name,
     business_type: "Storefront Visitor (" + utmSource + ")",
     service_requested: "Free Starter Cashflow Mini-Sheet",
     budget_ghs_usd: "GHS 0 / Free",
     contact_email: email,
-    status: "New"
+    status: "New",
+    website: e.currentTarget.elements.namedItem("website")?.value || ""
   });
   const csvRows = [
     "Date,Category,Description,Payment_Channel,Cash_In_GHS,Cash_Out_GHS,Net_Cashflow_GHS",
@@ -172,13 +259,23 @@ async function handleFreeKitSignup(e) {
   ].join("\n");
   const blob = new Blob([csvRows], { type: "text/csv;charset=utf-8;" });
   const dlUrl = URL.createObjectURL(blob);
+  window.setTimeout(() => URL.revokeObjectURL(dlUrl), 60_000);
   const a = document.createElement("a");
   a.href = dlUrl;
   a.download = "ASM_Daily_Business_Cashflow_Mini_Sheet.csv";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  fb.innerHTML = "✅ Unlocked! Your <b>ASM_Daily_Business_Cashflow_Mini_Sheet.csv</b> is downloading now. <a href=\"" + dlUrl + "\" download=\"ASM_Daily_Business_Cashflow_Mini_Sheet.csv\" style=\"color:#34d399;text-decoration:underline;font-weight:700;margin-left:6px;\">Click here if download didn't start</a>";
+  fb.replaceChildren(document.createTextNode(
+    saved
+      ? "Unlocked! Your CSV is downloading. "
+      : "Your CSV is downloading, but we couldn't save your signup. "
+  ));
+  const downloadLink = document.createElement("a");
+  downloadLink.href = dlUrl;
+  downloadLink.download = "ASM_Daily_Business_Cashflow_Mini_Sheet.csv";
+  downloadLink.textContent = "Click here if the download didn't start.";
+  fb.appendChild(downloadLink);
   if (e && e.target) { e.target.reset(); }
 }
 
@@ -189,7 +286,7 @@ async function handleInquirySubmit(e) {
   const topic = document.getElementById("inq-topic").value;
   const msg = document.getElementById("inq-message").value.trim();
   const fb = document.getElementById("inq-feedback");
-  fb.textContent = "Thank you! Your inquiry has been received. We will reply to your email shortly.";
+  fb.textContent = "Sending your inquiry...";
   fb.classList.remove("hidden");
   const saved = await saveLeadToSupabase({
     client_name: name,
@@ -197,12 +294,13 @@ async function handleInquirySubmit(e) {
     service_requested: topic + " — " + msg.slice(0, 140),
     budget_ghs_usd: "Custom Quote",
     contact_email: email,
-    status: "New"
+    status: "New",
+    website: e.currentTarget.elements.namedItem("website")?.value || ""
   });
-  fb.textContent = saved ? "Thank you! Your inquiry has been received. Our team will reply to your email shortly." : "Thank you, " + name + "Thank you! Your inquiry has been received. We will reply to your email shortly.";
-  if (e && e.target) { e.target.reset(); }
+  fb.textContent = saved
+    ? "Thank you! Your inquiry has been received. Our team will reply shortly."
+    : "We couldn't save your inquiry. Please try again or contact us directly.";
+  if (saved && e.currentTarget) e.currentTarget.reset();
 }
 
-if (typeof renderCatalog === "function" && Array.isArray(FALLBACK_CATALOG)) {
-  renderCatalog(FALLBACK_CATALOG);
-}
+loadCatalog();

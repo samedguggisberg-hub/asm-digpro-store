@@ -26,22 +26,31 @@ jobs:
               "asm-lead-engine",
           ]
           urls = [f"https://{h}.streamlit.app/" for h in hosts]
+          failures = []
 
           with sync_playwright() as p:
               browser = p.chromium.launch(headless=True)
               page = browser.new_page()
               for url in urls:
                   try:
-                      page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                      response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                      if response is None or response.status >= 400:
+                          raise RuntimeError(
+                              f"Unexpected response status: {response.status if response else 'none'}"
+                          )
                       page.wait_for_timeout(6000)
                       wake_btn = page.locator("button:has-text('Yes, get this app back up')")
                       if wake_btn.count() > 0:
                           wake_btn.first.click()
                           print(f"[WOKE UP] Clicked wake button on {url}")
-                          page.wait_for_timeout(15000)
-                      else:
-                          print(f"[AWAKE] Active WebSocket session confirmed on {url}")
+                      page.locator("[data-testid='stAppViewContainer']").wait_for(
+                          state="visible", timeout=60000
+                      )
+                      print(f"[READY] Streamlit app rendered at {url}")
                   except Exception as e:
                       print(f"[WARN] {url} -> {e}")
+                      failures.append(url)
               browser.close()
+          if failures:
+              raise SystemExit(f"Could not wake or verify: {', '.join(failures)}")
           EOF

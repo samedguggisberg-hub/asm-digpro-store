@@ -25,7 +25,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "ASM DigPro Digital Templates & AI Agents",
-  "url": "https://github.io",
+  "url": "https://samedguggisberg-hub.github.io/asm-digpro-store/",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -38,8 +38,8 @@
           "@type": "Offer",
           "priceCurrency": "GHS",
           "price": "30.00",
-          "availability": "https://schema.org",
-          "url": "https://selar.com"
+          "availability": "https://schema.org/InStock",
+          "url": "https://selar.com/asgdigpro"
         }
       }
     },
@@ -55,8 +55,8 @@
           "@type": "Offer",
           "priceCurrency": "GHS",
           "price": "45.00",
-          "availability": "https://schema.org",
-          "url": "https://streamlit.app"
+          "availability": "https://schema.org/InStock",
+          "url": "https://asm-growth-agent.streamlit.app/"
         }
       }
     },
@@ -71,8 +71,8 @@
           "@type": "Offer",
           "priceCurrency": "GHS",
           "price": "25.00",
-          "availability": "https://schema.org",
-          "url": "https://selar.com"
+          "availability": "https://schema.org/InStock",
+          "url": "https://selar.com/m/M_Abdul_Somed"
         }
       }
     }
@@ -87,15 +87,25 @@
 <a href="#products" class="skip-link">Skip to products</a>
 <header class="navbar">
   <div class="container nav-inner">
-    <a href="#" class="brand"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" style="vertical-align:middle;margin-right:8px;border-radius:7px;flex-shrink:0;display:inline-block;"><rect x="1" y="1" width="30" height="30" rx="8" fill="#0f172a" stroke="#0ea5e9" stroke-width="2"/><path d="M17.5 6L10.5 17.5H16L14 26L21.5 14.5H16L17.5 6Z" fill="#facc15"/></svg>ASM DigPro</span></a>
+    <a href="#" class="brand"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" style="vertical-align:middle;margin-right:8px;border-radius:7px;flex-shrink:0;display:inline-block;"><rect x="1" y="1" width="30" height="30" rx="8" fill="#0f172a" stroke="#0d9488" stroke-width="2"/><path d="M17.5 6L10.5 17.5H16L14 26L21.5 14.5H16L17.5 6Z" fill="#facc15"/></svg>ASM DigPro</span></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#products">Products</a>
       <a href="#free-kit">Free Kit</a>
       <a href="#contact">Custom Request</a>
       <a href="https://asm-digpro-store-demo.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:8px 14px;font-size:0.85rem;border-color:#0d9488;color:#5eead4;">🏥 Try Live Client AI Demo</a>
     </nav>
+    <details class="mobile-nav">
+      <summary aria-label="Open navigation menu">Menu</summary>
+      <nav class="mobile-menu" aria-label="Mobile">
+        <a href="#products">Products</a>
+        <a href="#free-kit">Free Kit</a>
+        <a href="#contact">Custom Request</a>
+        <a href="https://asm-digpro-store-demo.streamlit.app/" target="_blank" rel="noopener noreferrer">Live AI Demo</a>
+      </nav>
+    </details>
   </div>
 </header>
+<main id="main-content">
 <section class="container hero">
   <div>
     <span class="badge">🇬🇭 Built in Ghana • Instant Global Delivery</span>
@@ -117,7 +127,7 @@
 <div class="filters" role="group" aria-label="Filter products by category"><button type="button" aria-pressed="true" onclick="filterProducts('all', this)" class="filter-btn">All</button><button type="button" aria-pressed="false" onclick="filterProducts('sheets', this)" class="filter-btn">Excel &amp; Sheets</button><button type="button" aria-pressed="false" onclick="filterProducts('ai', this)" class="filter-btn">AI Agents</button><button type="button" aria-pressed="false" onclick="filterProducts('ebook', this)" class="filter-btn">E-Books &amp; Guides</button></div></div>
 <div id="product-grid" class="product-grid"></div></section>
 <section id="free-kit" class="container-narrow section"><div class="panel" style="text-align:center"><h2 style="margin:0">🎁 Free Download: Daily Business Cashflow Mini-Sheet</h2><p class="muted" style="max-width:560px;margin:8px auto 0">Enter your name and email to unlock the free starter template and receive occasional product updates (unsubscribe anytime).</p>
-<form onsubmit="handleFreeKitSignup(event)" autocomplete="off" class="form-row"><div style="flex:1;min-width:190px;text-align:left"><label for="lead-name">First Name</label><input id="lead-name" name="visitor_first_name" type="text" autocomplete="off" data-lpignore="true" required placeholder="e.g. Kwame Mensah" /></div><div style="flex:1;min-width:210px;text-align:left"><label for="lead-email">Email Address</label><input id="lead-email" name="visitor_email_addr" type="email" autocomplete="off" data-lpignore="true" required placeholder="you@example.com" /></div><div style="align-self:flex-end"><button type="submit" class="btn btn-emerald">Unlock Free Kit</button></div></form>
+<form onsubmit="handleFreeKitSignup(event)" autocomplete="off" class="form-row"><div class="honeypot" aria-hidden="true"><label for="lead-website">Leave this field empty</label><input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div><div style="flex:1;min-width:190px;text-align:left"><label for="lead-name">First Name</label><input id="lead-name" name="visitor_first_name" type="text" autocomplete="off" data-lpignore="true" required placeholder="e.g. Kwame Mensah" /></div><div style="flex:1;min-width:210px;text-align:left"><label for="lead-email">Email Address</label><input id="lead-email" name="visitor_email_addr" type="email" autocomplete="off" data-lpignore="true" required placeholder="you@example.com" /></div><div style="align-self:flex-end"><button type="submit" class="btn btn-emerald">Unlock Free Kit</button></div></form>
 <p id="signup-feedback" role="status" aria-live="polite" class="status-msg hidden"></p></div></section>
 <section id="proof" class="container-narrow section">
   <div style="text-align:center;margin-bottom:16px;">
@@ -203,7 +213,7 @@ function calcAsmRoi(){
 }
 </script>
 <section id="contact" class="container-narrow section"><div class="panel-dark"><h2 style="margin:0 0 6px">📩 Contact ASM DigPro / Request a Custom Template or AI Agent</h2><p class="muted">Need a custom Excel/Google Sheets tracker, business automation, or bulk license? Send an inquiry below.</p>
-<form autocomplete="off" onsubmit="handleInquirySubmit(event)" class="form-grid"><div><label for="inq-name">Full Name</label><input id="inq-name" type="text" required placeholder="Your Full Name" /></div><div><label for="inq-email">Reply Email</label><input id="inq-email" type="email" required placeholder="Your Reply Email Address" /></div><div class="full-span"><label for="inq-topic">Request Category</label><select id="inq-topic"><option value="Custom Excel / Google Sheets Template">Custom Excel / Google Sheets Template</option><option value="Custom AI Agent / Business Automation">Custom AI Agent / Business Automation</option><option value="Product Support / Download Question">Product Support / Download Question</option><option value="Partnership / Bulk Licensing">Partnership / Bulk Licensing</option></select></div><div class="full-span"><label for="inq-message">Project Details</label><textarea id="inq-message" rows="3" required placeholder="Describe what you need..."></textarea></div><div class="full-span" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><span class="muted">Protected cloud lead routing &bull; Replies sent to your email.</span><button type="submit" class="btn btn-primary">Send Inquiry &rarr;</button></div></form>
+<form autocomplete="off" onsubmit="handleInquirySubmit(event)" class="form-grid"><div class="honeypot" aria-hidden="true"><label for="inq-website">Leave this field empty</label><input id="inq-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div><div><label for="inq-name">Full Name</label><input id="inq-name" type="text" required placeholder="Your Full Name" /></div><div><label for="inq-email">Reply Email</label><input id="inq-email" type="email" required placeholder="Your Reply Email Address" /></div><div class="full-span"><label for="inq-topic">Request Category</label><select id="inq-topic"><option value="Custom Excel / Google Sheets Template">Custom Excel / Google Sheets Template</option><option value="Custom AI Agent / Business Automation">Custom AI Agent / Business Automation</option><option value="Product Support / Download Question">Product Support / Download Question</option><option value="Partnership / Bulk Licensing">Partnership / Bulk Licensing</option></select></div><div class="full-span"><label for="inq-message">Project Details</label><textarea id="inq-message" rows="3" required placeholder="Describe what you need..."></textarea></div><div class="full-span" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><span class="muted">Protected cloud lead routing &bull; Replies sent to your email.</span><button type="submit" class="btn btn-primary">Send Inquiry &rarr;</button></div></form>
 <p id="inq-feedback" role="status" aria-live="polite" class="status-msg hidden"></p>
 </div>
 </section>
@@ -213,16 +223,17 @@ function calcAsmRoi(){
 <footer><div class="social-row"><a href="https://x.com/M_Abdul_Somed" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> <span>Follow on X</span></a><a href="https://selar.com/m/M_Abdul_Somed" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> <span>Selar Store</span></a><a href="https://wa.me/233554044168?text=Hello%20ASM%20DigPro!%20I%27m%20interested%20in%20your%20digital%20products." target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.188-1.359a9.926 9.926 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.97A9.97 9.97 0 0 0 12.031 2zm5.814 14.266c-.245.69-1.425 1.318-1.976 1.402-.505.076-1.144.108-1.848-.115-.427-.136-.976-.318-1.678-.621-2.954-1.275-4.883-4.248-5.03-4.444-.148-.197-1.201-1.598-1.201-3.049 0-1.451.76-2.165 1.03-2.46.27-.295.59-.369.786-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.245.59.835 2.038.909 2.186.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.311.384-.444.516-.148.148-.302.308-.13.603.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.148.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.393-.246.663-.148.27.098 1.721.812 2.016.96.295.148.492.221.565.344.074.123.074.713-.171 1.403z"/></svg> <span>Chat on WhatsApp</span></a></div><p>&copy; 2026 ASM DigPro &bull; Built in Ghana. All rights reserved.</p></footer>
 <script src="app.js?v=20261202"></script>
 <style>
+.honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 .asm-mobile-bar{display:none}
 @media(max-width:768px){
-  body{padding-bottom:68px}
-  .asm-mobile-bar{position:fixed;bottom:0;left:0;right:0;z-index:999;display:flex;gap:8px;padding:10px 12px;background:rgba(15,23,42,.96);border-top:1px solid rgba(45,212,191,.35);backdrop-filter:blur(10px)}
-  .asm-mobile-bar a{flex:1;text-align:center;padding:10px 8px;border-radius:10px;font-weight:700;font-size:.86rem;text-decoration:none}
+  body{padding-bottom:112px}
+  .asm-mobile-bar{position:fixed;bottom:0;left:0;right:0;z-index:999;display:grid;grid-template-columns:1fr;gap:6px;padding:8px 12px;background:rgba(15,23,42,.96);border-top:1px solid rgba(45,212,191,.35);backdrop-filter:blur(10px)}
+  .asm-mobile-bar a{text-align:center;padding:8px;border-radius:10px;font-weight:700;font-size:.86rem;text-decoration:none}
 }
 </style>
 <div class="asm-mobile-bar" role="region" aria-label="Quick mobile actions">
   <a href="#products" style="background:#10b981;color:#052e16">⚡ Browse Products</a>
-  <a href="https://streamlit.app" target="_blank" rel="noopener noreferrer" style="background:#0f172a;color:#5eead4;border:1px solid #0d9488">🏥 Live AI Demo</a>
+  <a href="https://asm-digpro-store-demo.streamlit.app/" target="_blank" rel="noopener noreferrer" style="background:#0f172a;color:#5eead4;border:1px solid #0d9488">🏥 Live AI Demo</a>
 </div>
 </body>
 </html>
