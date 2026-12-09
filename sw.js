@@ -1,11 +1,11 @@
-const CACHE_NAME = "asm-digpro-store-v2";
+const CACHE_NAME = "asm-digpro-store-v3";
 const APP_BASE = new URL("./", self.location.href);
 const IMAGE_PREFIX = new URL("images/", APP_BASE).pathname;
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=4",
-  "./app.js?v=20261209",
+  "./styles.css?v=5",
+  "./app.js?v=20261210",
   "./products.json",
   "./manifest.webmanifest",
   "./images/asm-logo.svg",
