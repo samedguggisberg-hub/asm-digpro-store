@@ -295,4 +295,12 @@ document.getElementById("modal-close").addEventListener("click", () => {
   document.getElementById("preview-modal").close();
 });
 
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => {
+      console.error("Could not register the storefront service worker.", error);
+    });
+  });
+}
+
 loadCatalog();

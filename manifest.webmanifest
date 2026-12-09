@@ -1,0 +1,23 @@
+{
+  "name": "ASM DigPro Digital Store & AI Tools",
+  "short_name": "ASM DigPro",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "images/asm-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "images/agent-cover.png",
+      "sizes": "800x450",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

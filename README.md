@@ -2,6 +2,8 @@
 
 Static storefront for ASM DigPro. Product details load from `products.json`; lead submissions
 are sent to the Supabase Edge Function in `supabase/functions/submit-lead`.
+The site includes a web app manifest and service worker for installability and offline
+access to the storefront shell, product catalog, and product images after the first visit.
 
 ## Deploy the lead endpoint
 
