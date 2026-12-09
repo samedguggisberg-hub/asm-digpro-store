@@ -3,10 +3,10 @@ const LEAD_ENDPOINT = `${SUPABASE_URL}/functions/v1/submit-lead`;
 const STORE_URL = "https://selar.com/m/M_Abdul_Somed";
 
 const params = new URLSearchParams(window.location.search);
-const utmSource = (params.get("utm_source") || "direct_storefront").replace(/[^a-zA-Z0-9_-]/g, "");
-if (params.get("utm_source")) {
+const utmSource = (params.get("utm_source") || "").replace(/[^a-zA-Z0-9_-]/g, "") || "direct_storefront";
+if (params.has("utm_source")) {
   const banner = document.getElementById("utm-banner");
-  banner.textContent = "Welcome from " + utmSource + "!";
+  banner.textContent = "Welcome from " + (utmSource === "direct_storefront" ? "our storefront" : utmSource) + "!";
   banner.classList.remove("hidden");
 }
 
@@ -90,8 +90,17 @@ function openPreview(productId) {
 
 function renderCatalog(items) {
   const grid = document.getElementById("product-grid");
-  document.getElementById("product-count").textContent = `Showing ${items.length} of ${CATALOG.length} digital systems`;
+  const count = document.getElementById("product-count");
+  count.classList.remove("status-error");
+  count.textContent = `Showing ${items.length} of ${CATALOG.length} digital systems`;
   grid.replaceChildren();
+  if (!items.length) {
+    const emptyState = document.createElement("p");
+    emptyState.className = "empty-state";
+    emptyState.textContent = "No products match this filter yet. Choose another category.";
+    grid.appendChild(emptyState);
+    return;
+  }
   for (const product of items) {
     const article = document.createElement("article");
     article.className = "card";
@@ -175,6 +184,8 @@ function filterProducts(category, btnEl) {
 }
 
 async function loadCatalog() {
+  const grid = document.getElementById("product-grid");
+  grid.setAttribute("aria-busy", "true");
   try {
     const response = await fetch("products.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`Catalog request failed (${response.status}).`);
@@ -196,76 +207,135 @@ async function loadCatalog() {
   } catch (error) {
     console.error("Could not load products.json.", error);
     const count = document.getElementById("product-count");
+    count.classList.add("status-error");
     count.textContent = "The product catalog could not be loaded. Please refresh the page to try again.";
+  } finally {
+    grid.setAttribute("aria-busy", "false");
   }
+}
+
+function startFormSubmission(event, feedback, message) {
+  const form = event.currentTarget;
+  if (form.dataset.submitting === "true") return null;
+  form.dataset.submitting = "true";
+  form.setAttribute("aria-busy", "true");
+  const submitButton = form.querySelector('button[type="submit"]');
+  if (submitButton) submitButton.disabled = true;
+  feedback.textContent = message;
+  feedback.classList.remove("hidden");
+  feedback.classList.remove("status-error");
+  return { form, submitButton };
+}
+
+function finishFormSubmission(form, submitButton) {
+  delete form.dataset.submitting;
+  form.removeAttribute("aria-busy");
+  if (submitButton) submitButton.disabled = false;
 }
 
 async function handleFreeKitSignup(e) {
   e.preventDefault();
-  const name = document.getElementById("lead-name").value.trim();
-  const email = document.getElementById("lead-email").value.trim();
   const fb = document.getElementById("signup-feedback");
-  fb.textContent = "Unlocking your Daily Business Cashflow Mini-Sheet...";
-  fb.classList.remove("hidden");
-  const saved = await saveLeadToSupabase({
-    client_name: name,
-    business_type: "Storefront Visitor (" + utmSource + ")",
-    service_requested: "Free Starter Cashflow Mini-Sheet",
-    budget_ghs_usd: "GHS 0 / Free",
-    contact_email: email,
-    status: "New",
-    website: e.currentTarget.elements.namedItem("website")?.value || ""
-  });
-  const csvRows = [
-    "Date,Category,Description,Payment_Channel,Cash_In_GHS,Cash_Out_GHS,Net_Cashflow_GHS",
-    "2026-12-07,Sales,Daily Shop & MoMo Sales,MTN MoMo,850.00,0.00,850.00",
-    "2026-12-07,Inventory,Wholesale Stock Restock,Telecel Cash,0.00,320.00,-320.00",
-    "2026-12-07,Operations,Rider Delivery & Packaging,Cash,0.00,45.00,-45.00"
-  ].join("\n");
-  const blob = new Blob([csvRows], { type: "text/csv;charset=utf-8;" });
-  const dlUrl = URL.createObjectURL(blob);
-  window.setTimeout(() => URL.revokeObjectURL(dlUrl), 60_000);
-  const a = document.createElement("a");
-  a.href = dlUrl;
-  a.download = "ASM_Daily_Business_Cashflow_Mini_Sheet.csv";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  fb.replaceChildren(document.createTextNode(
-    saved
-      ? "Unlocked! Your CSV is downloading. "
-      : "Your CSV is downloading, but we couldn't save your signup. "
-  ));
-  const downloadLink = document.createElement("a");
-  downloadLink.href = dlUrl;
-  downloadLink.download = "ASM_Daily_Business_Cashflow_Mini_Sheet.csv";
-  downloadLink.textContent = "Click here if the download didn't start.";
-  fb.appendChild(downloadLink);
-  if (e && e.target) { e.target.reset(); }
+  const submission = startFormSubmission(
+    e,
+    fb,
+    "Preparing your Daily Business Cashflow Mini-Sheet..."
+  );
+  if (!submission) return;
+  const { form, submitButton } = submission;
+  try {
+    const name = document.getElementById("lead-name").value.trim();
+    const email = document.getElementById("lead-email").value.trim();
+    const website = form.elements.namedItem("website")?.value || "";
+    if (website) {
+      fb.textContent = "Please leave the website verification field empty and try again.";
+      fb.classList.add("status-error");
+      return;
+    }
+    const saved = await saveLeadToSupabase({
+      client_name: name,
+      business_type: "Storefront Visitor (" + utmSource + ")",
+      service_requested: "Free Starter Cashflow Mini-Sheet",
+      budget_ghs_usd: "GHS 0 / Free",
+      contact_email: email,
+      status: "New",
+      website
+    });
+    const sampleDate = new Date().toISOString().slice(0, 10);
+    const csvRows = [
+      "Date,Category,Description,Payment_Channel,Cash_In_GHS,Cash_Out_GHS,Net_Cashflow_GHS",
+      `${sampleDate},Sales,Daily Shop & MoMo Sales,MTN MoMo,850.00,0.00,850.00`,
+      `${sampleDate},Inventory,Wholesale Stock Restock,Telecel Cash,0.00,320.00,-320.00`,
+      `${sampleDate},Operations,Rider Delivery & Packaging,Cash,0.00,45.00,-45.00`
+    ].join("\n");
+    const blob = new Blob([csvRows], { type: "text/csv;charset=utf-8;" });
+    const dlUrl = URL.createObjectURL(blob);
+    window.setTimeout(() => URL.revokeObjectURL(dlUrl), 60_000);
+    const a = document.createElement("a");
+    a.href = dlUrl;
+    a.download = "ASM_Daily_Business_Cashflow_Mini_Sheet.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    fb.replaceChildren(document.createTextNode(
+      saved
+        ? "Unlocked! Your CSV is downloading. "
+        : "Your CSV is downloading, but we couldn't save your signup. "
+    ));
+    fb.classList.toggle("status-error", !saved);
+    const downloadLink = document.createElement("a");
+    downloadLink.href = dlUrl;
+    downloadLink.download = "ASM_Daily_Business_Cashflow_Mini_Sheet.csv";
+    downloadLink.textContent = "Click here if the download didn't start.";
+    fb.appendChild(downloadLink);
+    form.reset();
+  } catch (error) {
+    console.error("Could not prepare the free cashflow download.", error);
+    fb.textContent = "We couldn't prepare the download. Please refresh the page and try again.";
+    fb.classList.add("status-error");
+  } finally {
+    finishFormSubmission(form, submitButton);
+  }
 }
 
 async function handleInquirySubmit(e) {
   e.preventDefault();
-  const name = document.getElementById("inq-name").value.trim();
-  const email = document.getElementById("inq-email").value.trim();
-  const topic = document.getElementById("inq-topic").value;
-  const msg = document.getElementById("inq-message").value.trim();
   const fb = document.getElementById("inq-feedback");
-  fb.textContent = "Sending your inquiry...";
-  fb.classList.remove("hidden");
-  const saved = await saveLeadToSupabase({
-    client_name: name,
-    business_type: "Custom Request (" + utmSource + ")",
-    service_requested: topic + " — " + msg.slice(0, 140),
-    budget_ghs_usd: "Custom Quote",
-    contact_email: email,
-    status: "New",
-    website: e.currentTarget.elements.namedItem("website")?.value || ""
-  });
-  fb.textContent = saved
-    ? "Thank you! Your inquiry has been received. Our team will reply shortly."
-    : "We couldn't save your inquiry. Please try again or contact us directly.";
-  if (saved && e.currentTarget) e.currentTarget.reset();
+  const submission = startFormSubmission(e, fb, "Sending your inquiry...");
+  if (!submission) return;
+  const { form, submitButton } = submission;
+  try {
+    const name = document.getElementById("inq-name").value.trim();
+    const email = document.getElementById("inq-email").value.trim();
+    const topic = document.getElementById("inq-topic").value;
+    const msg = document.getElementById("inq-message").value.trim();
+    const website = form.elements.namedItem("website")?.value || "";
+    if (website) {
+      fb.textContent = "Please leave the website verification field empty and try again.";
+      fb.classList.add("status-error");
+      return;
+    }
+    const saved = await saveLeadToSupabase({
+      client_name: name,
+      business_type: "Custom Request (" + utmSource + ")",
+      service_requested: topic + " — " + msg.slice(0, 140),
+      budget_ghs_usd: "Custom Quote",
+      contact_email: email,
+      status: "New",
+      website
+    });
+    fb.textContent = saved
+      ? "Thank you! Your inquiry has been received. Our team will reply shortly."
+      : "We couldn't save your inquiry. Please try again or contact us directly.";
+    fb.classList.toggle("status-error", !saved);
+    if (saved) form.reset();
+  } catch (error) {
+    console.error("Could not submit the storefront inquiry.", error);
+    fb.textContent = "We couldn't send your inquiry. Please try again or contact us directly.";
+    fb.classList.add("status-error");
+  } finally {
+    finishFormSubmission(form, submitButton);
+  }
 }
 
 function updateRoiEstimate() {
@@ -277,7 +347,7 @@ function updateRoiEstimate() {
   const recoveredSales = Math.round(messages * 30 * 0.15 * orderValue);
   const paybackDays = Math.max(1, Math.round(650 / Math.max(1, recoveredSales / 30)));
   document.getElementById("roi-hours").textContent = `${hoursSaved} hrs/mo`;
-  document.getElementById("roi-rev").textContent = `+GHS ${recoveredSales.toLocaleString()}/mo`;
+  document.getElementById("roi-rev").textContent = `+GHS ${recoveredSales.toLocaleString("en-GH")}/mo`;
   document.getElementById("roi-payback").textContent = `~${paybackDays} days`;
 }
 
@@ -293,6 +363,9 @@ document.getElementById("roi-msgs").addEventListener("input", updateRoiEstimate)
 document.getElementById("roi-order").addEventListener("input", updateRoiEstimate);
 document.getElementById("modal-close").addEventListener("click", () => {
   document.getElementById("preview-modal").close();
+});
+document.getElementById("preview-modal").addEventListener("click", event => {
+  if (event.target === event.currentTarget) event.currentTarget.close();
 });
 
 if ("serviceWorker" in navigator) {
