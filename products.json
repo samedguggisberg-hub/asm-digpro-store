@@ -30,7 +30,7 @@
     "priceGhs": "GHS 45",
     "priceUsd": "$4",
     "ctaText": "Buy on Selar \u2192",
-    "checkoutUrl": "https://selar.com",
+    "checkoutUrl": "https://selar.com/growth_agent",
     "category": "ai",
     "image": "images/agent-cover.svg?v=4",
     "description": "A practical web helper that checks buyer search topics in Ghana or globally and drafts X, LinkedIn, WhatsApp Status, and blog copy with UTM tracking links.",
@@ -44,7 +44,7 @@
       "Saves hours of daily social media caption writing",
       "Browser-based \u2014 works on phone or laptop"
     ],
-    "url": "https://selar.com"
+    "url": "https://selar.com/growth_agent"
   },
   {
     "id": "automation-playbook",
