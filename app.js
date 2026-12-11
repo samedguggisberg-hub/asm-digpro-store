@@ -10,6 +10,27 @@ if (params.has("utm_source")) {
   banner.classList.remove("hidden");
 }
 
+const updatesNotice = document.getElementById("latest-updates");
+const dismissUpdates = document.getElementById("dismiss-updates");
+const UPDATES_VERSION = "2026-12-11.2";
+try {
+  if (
+    window.localStorage.getItem("asm-storefront-updates-dismissed") === UPDATES_VERSION
+  ) {
+    updatesNotice.hidden = true;
+  }
+} catch (error) {
+  console.warn("Could not read the storefront update preference.", error);
+}
+dismissUpdates.addEventListener("click", () => {
+  updatesNotice.hidden = true;
+  try {
+    window.localStorage.setItem("asm-storefront-updates-dismissed", UPDATES_VERSION);
+  } catch (error) {
+    console.warn("Could not save the storefront update preference.", error);
+  }
+});
+
 let CATALOG = [];
 
 async function saveLeadToSupabase(payload) {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "asm-digpro-pwa-20261211_080204";
+const CACHE_NAME = "asm-digpro-pwa-20261211_080205";
 const APP_BASE = new URL("./", self.location.href);
 const IMAGE_PREFIX = new URL("images/", APP_BASE).pathname;
 const PRECACHE_URLS = [
@@ -43,7 +43,12 @@ self.addEventListener("activate", event => {
     caches.keys().then(async keys => {
       await Promise.all(
         keys
-          .filter(key => key.startsWith("asm-digpro-store-") && key !== CACHE_NAME)
+          .filter(
+            key =>
+              (key.startsWith("asm-digpro-pwa-") ||
+                key.startsWith("asm-digpro-store-")) &&
+              key !== CACHE_NAME
+          )
           .map(key => caches.delete(key))
       );
       await self.clients.claim();
