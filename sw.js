@@ -1,4 +1,4 @@
-const CACHE_NAME = "asm-digpro-pwa-20261211_080205";
+const CACHE_NAME = "asm-digpro-pwa-20261211_230538";
 const APP_BASE = new URL("./", self.location.href);
 const IMAGE_PREFIX = new URL("images/", APP_BASE).pathname;
 const PRECACHE_URLS = [
