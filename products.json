@@ -1,72 +1,71 @@
 [
   {
-    "id": "inv-tracker",
-    "title": "Small Business Inventory Tracker (4-in-1 Bundle)",
-    "badge": "Excel & Google Sheets",
-    "badgeTone": "emerald",
-    "priceGhs": "GHS 30",
-    "priceUsd": "$3",
-    "ctaText": "Buy on Selar \u2192",
-    "checkoutUrl": "https://selar.com/asgdigpro",
+    "title": "Small Business Inventory & Sales Tracker",
+    "ctaText": "Buy Now \u2192",
+    "priceGhs": "GHS 35",
+    "checkoutUrl": "https://selar.com/m/M_Abdul_Somed",
     "category": "sheets",
+    "description": "Track daily stock levels, automatic low-stock alerts, profit margins, and daily MoMo/cash sales without expensive monthly software.",
+    "badgeTone": "emerald",
+    "priceUsd": "$3",
+    "id": "inv-tracker",
+    "previewHighlights": [
+      "Automated Stock Reorder Alerts (Red/Amber/Green status)",
+      "Daily MTN MoMo, Telecel Cash & Physical Cash Reconciliation",
+      "Instant Gross & Net Profit Margin Calculator per SKU"
+    ],
+    "bullets": [
+      "Works offline in Excel & online in Google Sheets",
+      "Ideal for retail shops, pharmacies & mini-marts",
+      "Includes step-by-step setup guide"
+    ],
     "image": "images/tracker-cover.svg?v=4",
-    "description": "4 ready-to-use trackers in one bundle: General Shop, Provisions & Food (with expiry alerts), Clothing & Shoes (size/color), and Phones & Electronics (serial/warranty).",
-    "previewHighlights": [
-      "4 Industry Editions Included: General Shop, Provisions & Food, Clothing & Shoes, Phones & Electronics",
-      "Auto Stock, Profit, Expiry Countdown & Red/Amber Restock Dashboard",
-      "Built-In Row-Check Error Catcher + Locked Formula Cells (300 Products / 3,000 Logs)"
-    ],
-    "bullets": [
-      "Works offline in Microsoft Excel & online in Google Sheets",
-      "Sample data + step-by-step 'How to use' tab included",
-      "One-time payment via MTN MoMo, Telecel Cash, or Card"
-    ]
+    "badge": "Excel & Google Sheets"
   },
   {
-    "id": "growth-agent",
     "title": "AI Product Growth & Ad Copy Agent",
-    "badge": "AI Marketing Helper",
-    "badgeTone": "sky",
-    "priceGhs": "GHS 45",
-    "priceUsd": "$4",
-    "ctaText": "Buy on Selar \u2192",
-    "checkoutUrl": "https://selar.com/growth_agent",
+    "ctaText": "Launch Agent \u2192",
+    "priceGhs": "GHS 150",
+    "checkoutUrl": "https://asm-growth-agent.streamlit.app/",
     "category": "ai",
-    "image": "images/agent-cover.svg?v=4",
-    "description": "A practical web helper that checks buyer search topics in Ghana or globally and drafts X, LinkedIn, WhatsApp Status, and blog copy with UTM tracking links.",
+    "description": "Research live buyer pain points in Ghana & globally, generate X threads, LinkedIn posts & SEO articles with UTM tracking links.",
+    "badgeTone": "sky",
+    "priceUsd": "$12",
+    "id": "growth-agent",
     "previewHighlights": [
-      "Channel-Specific Copy Generator (X, LinkedIn, WhatsApp Status, Facebook, SEO)",
-      "Automatic UTM Link Builder for Tracking Which Post Brings Clicks",
-      "Localized for Ghana (MoMo/GHS) & Global Buyers"
+      "Live Search Demand Discovery for Ghana (gl: gh) & Global Markets",
+      "Generates 3-Post X Threads, LinkedIn Authority Posts & WhatsApp Status Copy",
+      "Automatic UTM Attribution Links + Cloud Campaign Logging"
     ],
     "bullets": [
-      "Honest, spam-free educational copy templates",
-      "Saves hours of daily social media caption writing",
-      "Browser-based \u2014 works on phone or laptop"
+      "Human-in-the-loop approval before posting",
+      "Localized for Ghana (GHS/MoMo) & Global buyers",
+      "Auto-logs campaigns to Google Sheets"
     ],
-    "url": "https://selar.com/growth_agent"
+    "image": "images/agent-cover.svg?v=4",
+    "badge": "AI Agent & Automation"
   },
   {
-    "id": "automation-playbook",
     "title": "AI & Spreadsheet Automation Playbook",
-    "badge": "Practical Guide",
-    "badgeTone": "amber",
-    "priceGhs": "GHS 25",
-    "priceUsd": "$2",
     "ctaText": "Get Guide \u2192",
+    "priceGhs": "GHS 50",
     "checkoutUrl": "https://selar.com/m/M_Abdul_Somed",
     "category": "ebook",
-    "image": "images/ebook-cover.svg?v=4",
-    "description": "A clear, step-by-step handbook with copy-paste AI prompts and simple spreadsheet workflows for shop owners, students, and freelancers.",
+    "description": "A practical handbook showing entrepreneurs, students, and freelancers how to turn simple spreadsheets and AI prompts into daily income.",
+    "badgeTone": "amber",
+    "priceUsd": "$5",
+    "id": "automation-playbook",
     "previewHighlights": [
-      "25+ Copy-and-Paste Prompts for Daily Sales, Stock & Customer Replies",
-      "Simple Guide to Organizing Shop Records Without Complex Software",
-      "Quick-Reference Checklists for Mobile & Desktop"
+      "25+ Ready-to-Use AI Prompts for Accounting, Sales & Operations",
+      "Step-by-Step Guide to Packaging & Selling Templates via Selar",
+      "Printable Cheat Sheets for Daily Business Workflows"
     ],
     "bullets": [
-      "Written in plain, practical everyday language",
-      "Affordable one-time download for students & SMEs",
+      "Copy-and-paste business & productivity prompts",
+      "Pricing & selling digital products in Africa",
       "Mobile-friendly PDF format"
-    ]
+    ],
+    "image": "images/ebook-cover.svg?v=4",
+    "badge": "E-Book & Action Guide"
   }
 ]
