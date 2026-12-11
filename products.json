@@ -6,7 +6,7 @@
     "badgeTone": "emerald",
     "priceGhs": "GHS 30",
     "priceUsd": "$3",
-    "ctaText": "Buy on Selar →",
+    "ctaText": "Buy on Selar \u2192",
     "checkoutUrl": "https://selar.com/asgdigpro",
     "category": "sheets",
     "image": "images/tracker-cover.svg?v=4",
@@ -29,7 +29,7 @@
     "badgeTone": "sky",
     "priceGhs": "GHS 45",
     "priceUsd": "$4",
-    "ctaText": "Buy on Selar →",
+    "ctaText": "Buy on Selar \u2192",
     "checkoutUrl": "https://selar.com/m/M_Abdul_Somed",
     "category": "ai",
     "image": "images/agent-cover.svg?v=4",
@@ -42,8 +42,9 @@
     "bullets": [
       "Honest, spam-free educational copy templates",
       "Saves hours of daily social media caption writing",
-      "Browser-based — works on phone or laptop"
-    ]
+      "Browser-based \u2014 works on phone or laptop"
+    ],
+    "url": "https://selar.com/growth_agent"
   },
   {
     "id": "automation-playbook",
@@ -52,7 +53,7 @@
     "badgeTone": "amber",
     "priceGhs": "GHS 25",
     "priceUsd": "$2",
-    "ctaText": "Get Guide →",
+    "ctaText": "Get Guide \u2192",
     "checkoutUrl": "https://selar.com/m/M_Abdul_Somed",
     "category": "ebook",
     "image": "images/ebook-cover.svg?v=4",
