@@ -1,116 +1,52 @@
-// --- Live 2026+ Auto-FX Converter (USD -> GHS, 24h cached + offline fallback) ---
-window.__ASM_USD_TO_GHS__ = 11.7;
-async function initLiveFxRates() {
-  const cacheKey = "asm_usd_ghs_rate_2026";
+// --- Live 2026+ Auto-FX Converter (Anchors on GHS -> Live USD, 24h Cached) ---
+window.__ASM_GHS_TO_USD__ = 0.085; // Safe offline fallback (~11.8 GHS = $1)
+
+function parseGhsAmount(priceGhsStr) {
+  const num = Number(String(priceGhsStr || "").replace(/[^\d.]/g, ""));
+  return Number.isFinite(num) ? num : 0;
+}
+
+function formatLiveUsdFromGhs(priceGhsStr, fallbackUsdStr) {
+  const ghs = parseGhsAmount(priceGhsStr);
+  if (ghs <= 0) return fallbackUsdStr || "Free";
+  const rate = Number(window.__ASM_GHS_TO_USD__) || 0.085;
+  const usdRaw = ghs * rate;
+  const roundedCents = Math.round(usdRaw * 100) / 100;
+  if (Math.abs(roundedCents - Math.round(roundedCents)) < 0.015) {
+    return "$" + Math.round(roundedCents);
+  }
+  return "$" + roundedCents.toFixed(2);
+}
+
+async function initLiveGhsToUsdFx() {
+  const cacheKey = "asm_ghs_to_usd_live_v2";
   try {
     const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
     if (cached && cached.rate && (Date.now() - cached.ts) < 86400000) {
-      window.__ASM_USD_TO_GHS__ = cached.rate;
+      window.__ASM_GHS_TO_USD__ = cached.rate;
     } else {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 3500);
-      const res = await fetch("https://er-api.com/v6/latest/USD", { signal: ctrl.signal });
+      const res = await fetch("https://er-api.com/v6/latest/GHS", { signal: ctrl.signal });
       clearTimeout(t);
       if (res.ok) {
         const j = await res.json();
-        const r = j && j.rates && Number(j.rates.GHS);
-        if (r && r > 1) {
-          window.__ASM_USD_TO_GHS__ = r;
+        const r = j && j.rates && Number(j.rates.USD);
+        if (r && r > 0 && r < 5) {
+          window.__ASM_GHS_TO_USD__ = r;
           localStorage.setItem(cacheKey, JSON.stringify({ rate: r, ts: Date.now() }));
         }
       }
     }
   } catch (_) {}
 
-  // Update any rendered price badges on the page that contain '$<usd>'
-  const rate = window.__ASM_USD_TO_GHS__ || 11.7;
-  document.querySelectorAll(".price, .product-price, [data-price-usd]").forEach((el) => {
-    const raw = el.textContent || "";
-    const m = raw.match(/\$(\d+(?:\.\d+)?)/);
-    if (m) {
-      const usd = Number(m[1]);
-      if (usd > 0) {
-        const ghs = Math.round(usd * rate);
-        el.textContent = `GHS ${ghs} / $${usd}`;
-      }
-    }
+  document.querySelectorAll("[data-ghs-anchor]").forEach((el) => {
+    const ghsLabel = el.getAttribute("data-ghs-anchor") || "";
+    const fallbackUsd = el.getAttribute("data-usd-fallback") || "";
+    el.textContent = ghsLabel + " / " + formatLiveUsdFromGhs(ghsLabel, fallbackUsd);
   });
 }
-window.addEventListener("DOMContentLoaded", () => {
-  setTimeout(initLiveFxRates, 400);
-  setTimeout(initLiveFxRates, 1800);
-});
-
-// --- Live Auto-FX Converter (USD -> GHS, 24h cached with offline fallback) ---
-async function getLiveUsdToGhsRate() {
-  const cacheKey = "asm_usd_ghs_fx_v1";
-  try {
-    const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
-    if (cached && cached.rate && (Date.now() - cached.ts) < 86400000) {
-      return cached.rate;
-    }
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 3500);
-    const res = await fetch("https://er-api.com", { signal: ctrl.signal });
-    clearTimeout(timer);
-    if (res.ok) {
-      const json = await res.json();
-      const rate = json && json.rates && Number(json.rates.GHS);
-      if (rate && rate > 1) {
-        localStorage.setItem(cacheKey, JSON.stringify({ rate, ts: Date.now() }));
-        return rate;
-      }
-    }
-  } catch (_) {}
-  try {
-    const stale = JSON.parse(localStorage.getItem(cacheKey) || "null");
-    if (stale && stale.rate) return stale.rate;
-  } catch (_) {}
-  return 11.7; // Safe offline fallback (~$3 = GHS 35)
-}
-
-function formatUsdToGhsPrice(priceUsd, rate) {
-  const usd = Number(priceUsd) || 0;
-  if (usd <= 0) return "Free";
-  const ghs = Math.round(usd * rate);
-  return `GHS ${ghs} / $${usd}`;
-}
-
-// --- Live Auto-FX Converter (GHS -> USD, 24h cached with offline fallback) ---
-async function getLiveGhsToUsdRate() {
-  const cacheKey = "asm_ghs_usd_fx_v1";
-  try {
-    const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
-    if (cached && cached.rate && (Date.now() - cached.ts) < 86400000) {
-      return cached.rate;
-    }
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 3500);
-    const res = await fetch("https://er-api.com", { signal: ctrl.signal });
-    clearTimeout(timer);
-    if (res.ok) {
-      const json = await res.json();
-      const rate = json && json.rates && Number(json.rates.USD);
-      if (rate && rate > 0) {
-        localStorage.setItem(cacheKey, JSON.stringify({ rate, ts: Date.now() }));
-        return rate;
-      }
-    }
-  } catch (_) {}
-  try {
-    const stale = JSON.parse(localStorage.getItem(cacheKey) || "null");
-    if (stale && stale.rate) return stale.rate;
-  } catch (_) {}
-  return 0.085; // Safe offline fallback (~11.8 GHS/USD)
-}
-
-function formatAutoPrice(priceGhs, rate) {
-  const ghs = Number(priceGhs) || 0;
-  if (ghs <= 0) return "Free";
-  const usdRaw = ghs * rate;
-  const usdDisplay = usdRaw < 1 ? "$" + usdRaw.toFixed(2) : "$" + Math.round(usdRaw);
-  return `GHS ${ghs} / ${usdDisplay}`;
-}
+window.addEventListener("DOMContentLoaded", () => { setTimeout(initLiveGhsToUsdFx, 250); });
 
 const SUPABASE_URL = "https://yjbfpdanyqnkozharony.supabase.co";
 const LEAD_ENDPOINT = `${SUPABASE_URL}/functions/v1/submit-lead`;
@@ -225,7 +161,7 @@ function openPreview(productId) {
     highlights.appendChild(li);
   });
   document.getElementById("modal-cta").href = safeWebUrl(item.checkoutUrl);
-  document.getElementById("modal-cta").textContent = item.ctaText + " (" + item.priceGhs + " / " + item.priceUsd + ")";
+  document.getElementById("modal-cta").textContent = item.ctaText + " (" + item.priceGhs + " / " + formatLiveUsdFromGhs(item.priceGhs, item.priceUsd) + ")";
   document.getElementById("preview-modal").showModal();
 }
 
@@ -288,7 +224,9 @@ function renderCatalog(items) {
     accessLabel.textContent = "Instant Access";
     const priceValue = document.createElement("span");
     priceValue.className = "price";
-    priceValue.textContent = product.priceGhs + " / " + product.priceUsd;
+    priceValue.setAttribute("data-ghs-anchor", product.priceGhs);
+    priceValue.setAttribute("data-usd-fallback", product.priceUsd);
+    priceValue.textContent = product.priceGhs + " / " + formatLiveUsdFromGhs(product.priceGhs, product.priceUsd);
     price.appendChild(accessLabel);
     price.appendChild(priceValue);
     footer.appendChild(price);
