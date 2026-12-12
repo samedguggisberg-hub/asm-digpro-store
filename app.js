@@ -1,3 +1,38 @@
+// --- Live Auto-FX Converter (USD -> GHS, 24h cached with offline fallback) ---
+async function getLiveUsdToGhsRate() {
+  const cacheKey = "asm_usd_ghs_fx_v1";
+  try {
+    const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    if (cached && cached.rate && (Date.now() - cached.ts) < 86400000) {
+      return cached.rate;
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3500);
+    const res = await fetch("https://er-api.com", { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (res.ok) {
+      const json = await res.json();
+      const rate = json && json.rates && Number(json.rates.GHS);
+      if (rate && rate > 1) {
+        localStorage.setItem(cacheKey, JSON.stringify({ rate, ts: Date.now() }));
+        return rate;
+      }
+    }
+  } catch (_) {}
+  try {
+    const stale = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    if (stale && stale.rate) return stale.rate;
+  } catch (_) {}
+  return 11.7; // Safe offline fallback (~$3 = GHS 35)
+}
+
+function formatUsdToGhsPrice(priceUsd, rate) {
+  const usd = Number(priceUsd) || 0;
+  if (usd <= 0) return "Free";
+  const ghs = Math.round(usd * rate);
+  return `GHS ${ghs} / $${usd}`;
+}
+
 // --- Live Auto-FX Converter (GHS -> USD, 24h cached with offline fallback) ---
 async function getLiveGhsToUsdRate() {
   const cacheKey = "asm_ghs_usd_fx_v1";
