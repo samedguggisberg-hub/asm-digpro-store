@@ -27,12 +27,12 @@
   {
     "title": "AI Product Growth & Ad Copy Agent",
     "ctaText": "Buy Now \u2192",
-    "priceGhs": "GHS 35",
+    "priceGhs": "GHS 12",
     "checkoutUrl": "https://selar.com/growth_agent",
     "category": "ai",
     "description": "Research live buyer pain points in Ghana & globally, generate X threads, LinkedIn posts & SEO articles with UTM tracking links.",
     "badgeTone": "sky",
-    "priceUsd": "$3",
+    "priceUsd": "$1",
     "id": "growth-agent",
     "previewHighlights": [
       "Live Search Demand Discovery for Ghana (gl: gh) & Global Markets",
@@ -46,8 +46,8 @@
     ],
     "image": "images/agent-cover.svg?v=4",
     "badge": "AI Agent & Automation",
-    "price_ghs": 35,
-    "price_usd": 3
+    "price_ghs": 12,
+    "price_usd": 1
   },
   {
     "title": "AI & Spreadsheet Automation Playbook",
