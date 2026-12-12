@@ -1,0 +1,8 @@
+{
+  "updated_at": "2026-12-12 09:34 UTC",
+  "highlights": [
+    "Sync multilingual_fallback fix, white-label Pharmacy receipt & set Growth Agent USD price to",
+    "Enforce white-label receipts, mobile header spacing, template parity & permanent HCI/SE rules",
+    "Fix Studio FULL_SUITE_TEMPLATE NameError, mobile header overlap, duplicate audio & Lead Engine UI"
+  ]
+}

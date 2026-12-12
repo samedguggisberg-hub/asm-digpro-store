@@ -1,3 +1,39 @@
+// --- Live Auto-FX Converter (GHS -> USD, 24h cached with offline fallback) ---
+async function getLiveGhsToUsdRate() {
+  const cacheKey = "asm_ghs_usd_fx_v1";
+  try {
+    const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    if (cached && cached.rate && (Date.now() - cached.ts) < 86400000) {
+      return cached.rate;
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3500);
+    const res = await fetch("https://er-api.com", { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (res.ok) {
+      const json = await res.json();
+      const rate = json && json.rates && Number(json.rates.USD);
+      if (rate && rate > 0) {
+        localStorage.setItem(cacheKey, JSON.stringify({ rate, ts: Date.now() }));
+        return rate;
+      }
+    }
+  } catch (_) {}
+  try {
+    const stale = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    if (stale && stale.rate) return stale.rate;
+  } catch (_) {}
+  return 0.085; // Safe offline fallback (~11.8 GHS/USD)
+}
+
+function formatAutoPrice(priceGhs, rate) {
+  const ghs = Number(priceGhs) || 0;
+  if (ghs <= 0) return "Free";
+  const usdRaw = ghs * rate;
+  const usdDisplay = usdRaw < 1 ? "$" + usdRaw.toFixed(2) : "$" + Math.round(usdRaw);
+  return `GHS ${ghs} / ${usdDisplay}`;
+}
+
 const SUPABASE_URL = "https://yjbfpdanyqnkozharony.supabase.co";
 const LEAD_ENDPOINT = `${SUPABASE_URL}/functions/v1/submit-lead`;
 const STORE_URL = "https://selar.com/m/M_Abdul_Somed";

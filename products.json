@@ -27,7 +27,7 @@
   {
     "title": "AI Product Growth & Ad Copy Agent",
     "ctaText": "Launch Agent \u2192",
-    "priceGhs": "GHS 10",
+    "priceGhs": "GHS 10 / $1",
     "checkoutUrl": "https://selar.com/growth_agent",
     "category": "ai",
     "description": "Research live buyer pain points in Ghana & globally, generate X threads, LinkedIn posts & SEO articles with UTM tracking links.",
@@ -45,7 +45,8 @@
       "Auto-logs campaigns to Google Sheets"
     ],
     "image": "images/agent-cover.svg?v=4",
-    "badge": "AI Agent & Automation"
+    "badge": "AI Agent & Automation",
+    "price_ghs": 10
   },
   {
     "title": "AI & Spreadsheet Automation Playbook",
