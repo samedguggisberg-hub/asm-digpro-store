@@ -125,19 +125,25 @@ if (params.has("utm_source")) {
 }
 
 const updatesNotice = document.getElementById("latest-updates");
-const dismissUpdates = document.getElementById("dismiss-updates");
-const UPDATES_VERSION = "2026-12-11.2";
+const UPDATES_VERSION = "2026-12-12.1";
+function hideUpdatesNotice() {
+  if (!updatesNotice) return;
+  updatesNotice.hidden = true;
+  updatesNotice.classList.add("hidden");
+  updatesNotice.style.setProperty("display", "none", "important");
+}
 try {
-  if (
-    window.localStorage.getItem("asm-storefront-updates-dismissed") === UPDATES_VERSION
-  ) {
-    updatesNotice.hidden = true;
+  if (window.localStorage.getItem("asm-storefront-updates-dismissed") === UPDATES_VERSION) {
+    hideUpdatesNotice();
   }
 } catch (error) {
   console.warn("Could not read the storefront update preference.", error);
 }
-dismissUpdates.addEventListener("click", () => {
-  updatesNotice.hidden = true;
+document.addEventListener("click", (evt) => {
+  const btn = evt.target && evt.target.closest ? evt.target.closest("#dismiss-updates, .update-dismiss") : null;
+  if (!btn) return;
+  evt.preventDefault();
+  hideUpdatesNotice();
   try {
     window.localStorage.setItem("asm-storefront-updates-dismissed", UPDATES_VERSION);
   } catch (error) {
