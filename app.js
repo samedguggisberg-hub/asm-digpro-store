@@ -1,3 +1,46 @@
+// --- Live 2026+ Auto-FX Converter (USD -> GHS, 24h cached + offline fallback) ---
+window.__ASM_USD_TO_GHS__ = 11.7;
+async function initLiveFxRates() {
+  const cacheKey = "asm_usd_ghs_rate_2026";
+  try {
+    const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    if (cached && cached.rate && (Date.now() - cached.ts) < 86400000) {
+      window.__ASM_USD_TO_GHS__ = cached.rate;
+    } else {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 3500);
+      const res = await fetch("https://er-api.com/v6/latest/USD", { signal: ctrl.signal });
+      clearTimeout(t);
+      if (res.ok) {
+        const j = await res.json();
+        const r = j && j.rates && Number(j.rates.GHS);
+        if (r && r > 1) {
+          window.__ASM_USD_TO_GHS__ = r;
+          localStorage.setItem(cacheKey, JSON.stringify({ rate: r, ts: Date.now() }));
+        }
+      }
+    }
+  } catch (_) {}
+
+  // Update any rendered price badges on the page that contain '$<usd>'
+  const rate = window.__ASM_USD_TO_GHS__ || 11.7;
+  document.querySelectorAll(".price, .product-price, [data-price-usd]").forEach((el) => {
+    const raw = el.textContent || "";
+    const m = raw.match(/\$(\d+(?:\.\d+)?)/);
+    if (m) {
+      const usd = Number(m[1]);
+      if (usd > 0) {
+        const ghs = Math.round(usd * rate);
+        el.textContent = `GHS ${ghs} / $${usd}`;
+      }
+    }
+  });
+}
+window.addEventListener("DOMContentLoaded", () => {
+  setTimeout(initLiveFxRates, 400);
+  setTimeout(initLiveFxRates, 1800);
+});
+
 // --- Live Auto-FX Converter (USD -> GHS, 24h cached with offline fallback) ---
 async function getLiveUsdToGhsRate() {
   const cacheKey = "asm_usd_ghs_fx_v1";
