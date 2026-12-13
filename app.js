@@ -1,12 +1,58 @@
+// ASM DigPro Storefront — Strongly Typed TypeScript Source (compiles to app.js)
+
+                        
+             
+                
+                
+                     
+                   
+                   
+                   
+                     
+                     
+                      
+                    
+                              
+                  
+                      
+                
+ 
+
+                        
+               
+             
+ 
+
+                                 
+                      
+                        
+                            
+                         
+                        
+                
+                  
+ 
+
+                               
+                        
+                                         
+ 
+
+                
+                    
+                                
+   
+ 
+
 // --- Live 2026+ Auto-FX Converter (Anchors on GHS -> Live USD, 24h Cached) ---
 window.__ASM_GHS_TO_USD__ = 0.085; // Safe offline fallback (~11.8 GHS = $1)
 
-function parseGhsAmount(priceGhsStr) {
+function parseGhsAmount(priceGhsStr        )         {
   const num = Number(String(priceGhsStr || "").replace(/[^\d.]/g, ""));
   return Number.isFinite(num) ? num : 0;
 }
 
-function formatLiveUsdFromGhs(priceGhsStr, fallbackUsdStr) {
+function formatLiveUsdFromGhs(priceGhsStr        , fallbackUsdStr        )         {
   const ghs = parseGhsAmount(priceGhsStr);
   if (ghs <= 0) return fallbackUsdStr || "Free";
   const rate = Number(window.__ASM_GHS_TO_USD__) || 0.085;
@@ -18,51 +64,55 @@ function formatLiveUsdFromGhs(priceGhsStr, fallbackUsdStr) {
   return "$" + roundedCents.toFixed(2);
 }
 
-async function initLiveGhsToUsdFx() {
+async function initLiveGhsToUsdFx()                {
   const cacheKey = "asm_ghs_to_usd_live_v2";
   try {
-    const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    const cached = JSON.parse(localStorage.getItem(cacheKey) || "null")                       ;
     if (cached && cached.rate && (Date.now() - cached.ts) < 86400000) {
       window.__ASM_GHS_TO_USD__ = cached.rate;
     } else {
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 3500);
-      const res = await fetch("https://er-api.com/v6/latest/GHS", { signal: ctrl.signal });
-      clearTimeout(t);
+      const t = window.setTimeout(() => ctrl.abort(), 3500);
+      const res = await fetch("https://open.er-api.com/v6/latest/GHS", { signal: ctrl.signal });
+      window.clearTimeout(t);
       if (res.ok) {
-        const j = await res.json();
+        const j = (await res.json())                                      ;
         const r = j && j.rates && Number(j.rates.USD);
         if (r && r > 0 && r < 5) {
           window.__ASM_GHS_TO_USD__ = r;
-          localStorage.setItem(cacheKey, JSON.stringify({ rate: r, ts: Date.now() }));
+          localStorage.setItem(cacheKey, JSON.stringify({ rate: r, ts: Date.now() }                       ));
         }
       }
     }
-  } catch (_) {}
+  } catch {
+    // Keep offline fallback rate silently
+  }
 
-  document.querySelectorAll("[data-ghs-anchor]").forEach((el) => {
+  document.querySelectorAll             ("[data-ghs-anchor]").forEach((el) => {
     const ghsLabel = el.getAttribute("data-ghs-anchor") || "";
     const fallbackUsd = el.getAttribute("data-usd-fallback") || "";
     el.textContent = ghsLabel + " / " + formatLiveUsdFromGhs(ghsLabel, fallbackUsd);
   });
 }
-window.addEventListener("DOMContentLoaded", () => { setTimeout(initLiveGhsToUsdFx, 250); });
+window.addEventListener("DOMContentLoaded", () => { window.setTimeout(() => void initLiveGhsToUsdFx(), 250); });
 
-const SUPABASE_URL = "https://yjbfpdanyqnkozharony.supabase.co";
+const SUPABASE_URL = "https://supabase.co";
 const LEAD_ENDPOINT = `${SUPABASE_URL}/functions/v1/submit-lead`;
-const STORE_URL = "https://selar.com/m/M_Abdul_Somed";
+const STORE_URL = "https://selar.com";
 
 const params = new URLSearchParams(window.location.search);
 const utmSource = (params.get("utm_source") || "").replace(/[^a-zA-Z0-9_-]/g, "") || "direct_storefront";
 if (params.has("utm_source")) {
   const banner = document.getElementById("utm-banner");
-  banner.textContent = "Welcome from " + (utmSource === "direct_storefront" ? "our storefront" : utmSource) + "!";
-  banner.classList.remove("hidden");
+  if (banner) {
+    banner.textContent = "Welcome from " + (utmSource === "direct_storefront" ? "our storefront" : utmSource) + "!";
+    banner.classList.remove("hidden");
+  }
 }
 
-const updatesNotice = document.getElementById("latest-updates");
+const updatesNotice = document.getElementById("latest-updates")                      ;
 const UPDATES_VERSION = "2026-12-12.1";
-function hideUpdatesNotice() {
+function hideUpdatesNotice()       {
   if (!updatesNotice) return;
   updatesNotice.hidden = true;
   updatesNotice.classList.add("hidden");
@@ -75,8 +125,9 @@ try {
 } catch (error) {
   console.warn("Could not read the storefront update preference.", error);
 }
-document.addEventListener("click", (evt) => {
-  const btn = evt.target && evt.target.closest ? evt.target.closest("#dismiss-updates, .update-dismiss") : null;
+document.addEventListener("click", (evt            ) => {
+  const target = evt.target instanceof Element ? evt.target : null;
+  const btn = target ? target.closest("#dismiss-updates, .update-dismiss") : null;
   if (!btn) return;
   evt.preventDefault();
   hideUpdatesNotice();
@@ -87,9 +138,9 @@ document.addEventListener("click", (evt) => {
   }
 });
 
-let CATALOG = [];
+let CATALOG                 = [];
 
-async function saveLeadToSupabase(payload) {
+async function saveLeadToSupabase(payload                       )                   {
   try {
     const res = await fetch(LEAD_ENDPOINT, {
       method: "POST",
@@ -105,7 +156,7 @@ async function saveLeadToSupabase(payload) {
   }
 }
 
-function safeWebUrl(value) {
+function safeWebUrl(value        )         {
   try {
     const url = new URL(value, window.location.href);
     return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
@@ -114,12 +165,12 @@ function safeWebUrl(value) {
   }
 }
 
-function updateProductSchema() {
+function updateProductSchema()       {
   const schema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": "ASM DigPro Digital Templates & AI Agents",
-    "url": "https://samedguggisberg-hub.github.io/asm-digpro-store/",
+    "url": "https://github.io",
     "itemListElement": CATALOG.map((product, index) => ({
       "@type": "ListItem",
       "position": index + 1,
@@ -131,13 +182,13 @@ function updateProductSchema() {
           "@type": "Offer",
           "priceCurrency": "GHS",
           "price": product.priceGhs.replace(/[^\d.]/g, ""),
-          "availability": "https://schema.org/InStock",
+          "availability": "https://schema.org",
           "url": safeWebUrl(product.checkoutUrl)
         }
       }
     }))
   };
-  let script = document.getElementById("product-schema");
+  let script = document.getElementById("product-schema")                            ;
   if (!script) {
     script = document.createElement("script");
     script.id = "product-schema";
@@ -147,27 +198,41 @@ function updateProductSchema() {
   script.textContent = JSON.stringify(schema);
 }
 
-function openPreview(productId) {
-  const item = CATALOG.find(p => p.id === productId);
+function openPreview(productId        )       {
+  const item = CATALOG.find((p) => p.id === productId);
   if (!item) return;
-  document.getElementById("modal-title").textContent = item.title + " — Inside Preview";
-  document.getElementById("modal-img").src = safeWebUrl(item.image);
-  document.getElementById("modal-img").alt = item.title;
+  const modalTitle = document.getElementById("modal-title");
+  const modalImg = document.getElementById("modal-img")                           ;
   const highlights = document.getElementById("modal-highlights");
-  highlights.replaceChildren();
-  item.previewHighlights.forEach(highlight => {
-    const li = document.createElement("li");
-    li.textContent = "✓ " + highlight;
-    highlights.appendChild(li);
-  });
-  document.getElementById("modal-cta").href = safeWebUrl(item.checkoutUrl);
-  document.getElementById("modal-cta").textContent = item.ctaText + " (" + item.priceGhs + " / " + formatLiveUsdFromGhs(item.priceGhs, item.priceUsd) + ")";
-  document.getElementById("preview-modal").showModal();
+  const modalCta = document.getElementById("modal-cta")                            ;
+  const previewModal = document.getElementById("preview-modal")                            ;
+
+  if (modalTitle) modalTitle.textContent = item.title + " — Inside Preview";
+  if (modalImg) {
+    modalImg.src = safeWebUrl(item.image);
+    modalImg.alt = item.title;
+  }
+  if (highlights) {
+    highlights.replaceChildren();
+    item.previewHighlights.forEach((highlight) => {
+      const li = document.createElement("li");
+      li.textContent = "✓ " + highlight;
+      highlights.appendChild(li);
+    });
+  }
+  if (modalCta) {
+    modalCta.href = safeWebUrl(item.checkoutUrl);
+    modalCta.textContent = item.ctaText + " (" + item.priceGhs + " / " + formatLiveUsdFromGhs(item.priceGhs, item.priceUsd) + ")";
+  }
+  if (previewModal && typeof previewModal.showModal === "function") {
+    previewModal.showModal();
+  }
 }
 
-function renderCatalog(items) {
+function renderCatalog(items                )       {
   const grid = document.getElementById("product-grid");
   const count = document.getElementById("product-count");
+  if (!grid || !count) return;
   count.classList.remove("status-error");
   count.textContent = `Showing ${items.length} of ${CATALOG.length} digital systems`;
   grid.replaceChildren();
@@ -193,7 +258,7 @@ function renderCatalog(items) {
     details.appendChild(image);
 
     const badge = document.createElement("span");
-    const badgeTone = ["emerald", "sky", "amber"].includes(product.badgeTone)
+    const badgeTone = product.badgeTone && ["emerald", "sky", "amber"].includes(product.badgeTone)
       ? product.badgeTone
       : "sky";
     badge.className = `badge badge-${badgeTone}`;
@@ -256,28 +321,42 @@ function renderCatalog(items) {
   }
 }
 
-function filterProducts(category, btnEl) {
-  document.querySelectorAll(".filter-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+function filterProducts(category        , btnEl                )       {
+  document.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
   if (btnEl) btnEl.setAttribute("aria-pressed", "true");
-  renderCatalog(category === "all" ? CATALOG : CATALOG.filter(p => p.category === category));
+  renderCatalog(category === "all" ? CATALOG : CATALOG.filter((p) => p.category === category));
 }
 
-async function loadCatalog() {
+function isValidStoreProduct(p         )                    {
+  if (!p || typeof p !== "object") return false;
+  const item = p                           ;
+  return (
+    typeof item.id === "string" &&
+    typeof item.title === "string" &&
+    typeof item.badge === "string" &&
+    typeof item.priceGhs === "string" &&
+    typeof item.priceUsd === "string" &&
+    typeof item.ctaText === "string" &&
+    typeof item.checkoutUrl === "string" &&
+    typeof item.category === "string" &&
+    typeof item.image === "string" &&
+    typeof item.description === "string" &&
+    Array.isArray(item.bullets) &&
+    item.bullets.every((text) => typeof text === "string") &&
+    Array.isArray(item.previewHighlights) &&
+    item.previewHighlights.every((text) => typeof text === "string")
+  );
+}
+
+async function loadCatalog()                {
   const grid = document.getElementById("product-grid");
+  if (!grid) return;
   grid.setAttribute("aria-busy", "true");
   try {
     const response = await fetch("products.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`Catalog request failed (${response.status}).`);
-    const products = await response.json();
-    if (!Array.isArray(products) || !products.every(p =>
-      p && typeof p.id === "string" && typeof p.title === "string" &&
-      typeof p.badge === "string" && typeof p.priceGhs === "string" &&
-      typeof p.priceUsd === "string" && typeof p.ctaText === "string" &&
-      typeof p.checkoutUrl === "string" && typeof p.category === "string" &&
-      typeof p.image === "string" && typeof p.description === "string" &&
-      Array.isArray(p.bullets) && p.bullets.every(text => typeof text === "string") &&
-      Array.isArray(p.previewHighlights) && p.previewHighlights.every(text => typeof text === "string")
-    )) {
+    const products          = await response.json();
+    if (!Array.isArray(products) || !products.every(isValidStoreProduct)) {
       throw new Error("Catalog data has an invalid shape.");
     }
     CATALOG = products;
@@ -286,19 +365,21 @@ async function loadCatalog() {
   } catch (error) {
     console.error("Could not load products.json.", error);
     const count = document.getElementById("product-count");
-    count.classList.add("status-error");
-    count.textContent = "The product catalog could not be loaded. Please refresh the page to try again.";
+    if (count) {
+      count.classList.add("status-error");
+      count.textContent = "The product catalog could not be loaded. Please refresh the page to try again.";
+    }
   } finally {
     grid.setAttribute("aria-busy", "false");
   }
 }
 
-function startFormSubmission(event, feedback, message) {
-  const form = event.currentTarget;
-  if (form.dataset.submitting === "true") return null;
+function startFormSubmission(event             , feedback             , message        )                             {
+  const form = event.currentTarget                          ;
+  if (!form || form.dataset.submitting === "true") return null;
   form.dataset.submitting = "true";
   form.setAttribute("aria-busy", "true");
-  const submitButton = form.querySelector('button[type="submit"]');
+  const submitButton = form.querySelector                   ('button[type="submit"]');
   if (submitButton) submitButton.disabled = true;
   feedback.textContent = message;
   feedback.classList.remove("hidden");
@@ -306,15 +387,16 @@ function startFormSubmission(event, feedback, message) {
   return { form, submitButton };
 }
 
-function finishFormSubmission(form, submitButton) {
+function finishFormSubmission(form                 , submitButton                          )       {
   delete form.dataset.submitting;
   form.removeAttribute("aria-busy");
   if (submitButton) submitButton.disabled = false;
 }
 
-async function handleFreeKitSignup(e) {
+async function handleFreeKitSignup(e             )                {
   e.preventDefault();
   const fb = document.getElementById("signup-feedback");
+  if (!fb) return;
   const submission = startFormSubmission(
     e,
     fb,
@@ -323,9 +405,10 @@ async function handleFreeKitSignup(e) {
   if (!submission) return;
   const { form, submitButton } = submission;
   try {
-    const name = document.getElementById("lead-name").value.trim();
-    const email = document.getElementById("lead-email").value.trim();
-    const website = form.elements.namedItem("website")?.value || "";
+    const name = (document.getElementById("lead-name")                    ).value.trim();
+    const email = (document.getElementById("lead-email")                    ).value.trim();
+    const websiteField = form.elements.namedItem("website")                           ;
+    const website = websiteField?.value || "";
     if (website) {
       fb.textContent = "Please leave the website verification field empty and try again.";
       fb.classList.add("status-error");
@@ -377,18 +460,20 @@ async function handleFreeKitSignup(e) {
   }
 }
 
-async function handleInquirySubmit(e) {
+async function handleInquirySubmit(e             )                {
   e.preventDefault();
   const fb = document.getElementById("inq-feedback");
+  if (!fb) return;
   const submission = startFormSubmission(e, fb, "Sending your inquiry...");
   if (!submission) return;
   const { form, submitButton } = submission;
   try {
-    const name = document.getElementById("inq-name").value.trim();
-    const email = document.getElementById("inq-email").value.trim();
-    const topic = document.getElementById("inq-topic").value;
-    const msg = document.getElementById("inq-message").value.trim();
-    const website = form.elements.namedItem("website")?.value || "";
+    const name = (document.getElementById("inq-name")                    ).value.trim();
+    const email = (document.getElementById("inq-email")                    ).value.trim();
+    const topic = (document.getElementById("inq-topic")                     ).value;
+    const msg = (document.getElementById("inq-message")                       ).value.trim();
+    const websiteField = form.elements.namedItem("website")                           ;
+    const website = websiteField?.value || "";
     if (website) {
       fb.textContent = "Please leave the website verification field empty and try again.";
       fb.classList.add("status-error");
@@ -417,42 +502,50 @@ async function handleInquirySubmit(e) {
   }
 }
 
-function updateRoiEstimate() {
-  const messages = Number.parseInt(document.getElementById("roi-msgs").value, 10) || 25;
-  const orderValue = Number.parseInt(document.getElementById("roi-order").value, 10) || 80;
-  document.getElementById("roi-msgs-val").textContent = messages;
-  document.getElementById("roi-order-val").textContent = `GHS ${orderValue}`;
+function updateRoiEstimate()       {
+  const msgsInput = document.getElementById("roi-msgs")                           ;
+  const orderInput = document.getElementById("roi-order")                           ;
+  const messages = Number.parseInt(msgsInput?.value || "25", 10) || 25;
+  const orderValue = Number.parseInt(orderInput?.value || "80", 10) || 80;
+  const msgsVal = document.getElementById("roi-msgs-val");
+  const orderVal = document.getElementById("roi-order-val");
+  const hoursEl = document.getElementById("roi-hours");
+  const revEl = document.getElementById("roi-rev");
+  const paybackEl = document.getElementById("roi-payback");
+
+  if (msgsVal) msgsVal.textContent = String(messages);
+  if (orderVal) orderVal.textContent = `GHS ${orderValue}`;
   const hoursSaved = Math.round((messages * 4.3 * 30) / 60);
   const recoveredSales = Math.round(messages * 30 * 0.15 * orderValue);
   const paybackDays = Math.max(1, Math.round(650 / Math.max(1, recoveredSales / 30)));
-  document.getElementById("roi-hours").textContent = `${hoursSaved} hrs/mo`;
-  document.getElementById("roi-rev").textContent = `+GHS ${recoveredSales.toLocaleString("en-GH")}/mo`;
-  document.getElementById("roi-payback").textContent = `~${paybackDays} days`;
+  if (hoursEl) hoursEl.textContent = `${hoursSaved} hrs/mo`;
+  if (revEl) revEl.textContent = `+GHS ${recoveredSales.toLocaleString("en-GH")}/mo`;
+  if (paybackEl) paybackEl.textContent = `~${paybackDays} days`;
 }
 
-document.querySelector(".filters").addEventListener("click", event => {
+document.querySelector(".filters")?.addEventListener("click", (event       ) => {
   const button = event.target instanceof Element
-    ? event.target.closest(".filter-btn")
+    ? event.target.closest             (".filter-btn")
     : null;
-  if (button) filterProducts(button.dataset.category, button);
+  if (button) filterProducts(button.dataset.category || "all", button);
 });
-document.getElementById("free-kit-form").addEventListener("submit", handleFreeKitSignup);
-document.getElementById("inquiry-form").addEventListener("submit", handleInquirySubmit);
-document.getElementById("roi-msgs").addEventListener("input", updateRoiEstimate);
-document.getElementById("roi-order").addEventListener("input", updateRoiEstimate);
-document.getElementById("modal-close").addEventListener("click", () => {
-  document.getElementById("preview-modal").close();
+document.getElementById("free-kit-form")?.addEventListener("submit", (e) => void handleFreeKitSignup(e               ));
+document.getElementById("inquiry-form")?.addEventListener("submit", (e) => void handleInquirySubmit(e               ));
+document.getElementById("roi-msgs")?.addEventListener("input", updateRoiEstimate);
+document.getElementById("roi-order")?.addEventListener("input", updateRoiEstimate);
+document.getElementById("modal-close")?.addEventListener("click", () => {
+  (document.getElementById("preview-modal")                            )?.close();
 });
-document.getElementById("preview-modal").addEventListener("click", event => {
-  if (event.target === event.currentTarget) event.currentTarget.close();
+document.getElementById("preview-modal")?.addEventListener("click", (event            ) => {
+  if (event.target === event.currentTarget) (event.currentTarget                     ).close();
 });
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(error => {
+    navigator.serviceWorker.register("./sw.js").catch((error) => {
       console.error("Could not register the storefront service worker.", error);
     });
   });
 }
 
-loadCatalog();
+void loadCatalog();
