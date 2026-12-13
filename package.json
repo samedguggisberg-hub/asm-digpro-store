@@ -1,0 +1,10 @@
+{
+  "name": "asm-digpro-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ASM DigPro Digital Storefront & PWA (TypeScript -> Vanilla JS)",
+  "scripts": {
+    "build": "python build_ts.py",
+    "watch": "python build_ts.py --watch"
+  }
+}
