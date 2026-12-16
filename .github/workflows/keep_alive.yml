@@ -22,7 +22,7 @@ jobs:
 
           hosts = [
               "asm-digpro-store-demo",
-              "asm-growth-agent",
+              "asm-product-growth-agent",
               "asm-agency-studio",
               "asm-lead-engine",
           ]
