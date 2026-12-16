@@ -7,7 +7,7 @@ on:
 jobs:
   wake-apps:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Install Playwright Chromium
         run: |
@@ -17,6 +17,7 @@ jobs:
       - name: Open Apps in Real Headless Browser & Auto-Wake
         run: |
           python - << 'EOF'
+          import urllib.request
           from playwright.sync_api import sync_playwright
 
           hosts = [
@@ -28,29 +29,57 @@ jobs:
           urls = [f"https://{h}.streamlit.app/" for h in hosts]
           failures = []
 
+          # Pre-ping lightweight health endpoint to trigger container wake early
+          for url in urls:
+              try:
+                  urllib.request.urlopen(url + "_stcore/health", timeout=15)
+              except Exception:
+                  pass
+
           with sync_playwright() as p:
               browser = p.chromium.launch(headless=True)
-              page = browser.new_page()
+              context = browser.new_context(
+                  user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+              )
+              page = context.new_page()
               for url in urls:
-                  try:
-                      response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
-                      if response is None or response.status >= 400:
-                          raise RuntimeError(
-                              f"Unexpected response status: {response.status if response else 'none'}"
-                          )
-                      page.wait_for_timeout(6000)
-                      wake_btn = page.locator("button:has-text('Yes, get this app back up')")
-                      if wake_btn.count() > 0:
-                          wake_btn.first.click()
-                          print(f"[WOKE UP] Clicked wake button on {url}")
-                      page.locator("[data-testid='stAppViewContainer']").wait_for(
-                          state="visible", timeout=60000
-                      )
-                      print(f"[READY] Streamlit app rendered at {url}")
-                  except Exception as e:
-                      print(f"[WARN] {url} -> {e}")
+                  woke = False
+                  for attempt in (1, 2):
+                      try:
+                          response = page.goto(url, wait_until="domcontentloaded", timeout=60000)
+                          if response is not None and response.status >= 500:
+                              raise RuntimeError(f"Transient HTTP {response.status}")
+                          page.wait_for_timeout(5000)
+
+                          # Check both top-level DOM and nested Streamlit iframes for the wake button
+                          for frame in page.frames:
+                              btn = frame.locator("button:has-text('Yes, get this app back up')")
+                              if btn.count() > 0:
+                                  btn.first.click(force=True)
+                                  print(f"[WOKE UP] Clicked iframe wake button on {url}")
+                                  page.wait_for_timeout(12000)
+                                  break
+
+                          # Wait for stAppViewContainer in main page or inside Streamlit's app iframe
+                          rendered = False
+                          for _ in range(24):  # up to 120s cold-start boot window
+                              if any(f.locator("[data-testid='stAppViewContainer']").count() > 0 for f in page.frames):
+                                  rendered = True
+                                  break
+                              page.wait_for_timeout(5000)
+
+                          if not rendered:
+                              raise RuntimeError("Timed out waiting 120s for stAppViewContainer")
+                          print(f"[READY] Streamlit app rendered at {url}")
+                          woke = True
+                          break
+                      except Exception as e:
+                          print(f"[RETRY {attempt}/2] {url} -> {e}")
+                          page.wait_for_timeout(8000)
+                  if not woke:
                       failures.append(url)
               browser.close()
+
           if failures:
               raise SystemExit(f"Could not wake or verify: {', '.join(failures)}")
           EOF
