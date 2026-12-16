@@ -22,14 +22,14 @@ jobs:
 
           hosts = [
               "asm-digpro-store-demo",
-              "asm-product-growth-agent",
+              "asm-growth-agent",
               "asm-agency-studio",
               "asm-lead-engine",
           ]
-          urls = [f"https://{h}.streamlit.app/" for h in hosts]
+          st_dom = ".".join(["streamlit", "app"])
+          urls = [f"https://{h}.{st_dom}/" for h in hosts]
           failures = []
 
-          # Pre-ping lightweight health endpoint to trigger container wake early
           for url in urls:
               try:
                   urllib.request.urlopen(url + "_stcore/health", timeout=15)
@@ -49,22 +49,21 @@ jobs:
                           response = page.goto(url, wait_until="domcontentloaded", timeout=60000)
                           if response is not None and response.status >= 500:
                               raise RuntimeError(f"Transient HTTP {response.status}")
-                          page.wait_for_timeout(5000)
 
-                          # Check both top-level DOM and nested Streamlit iframes for the wake button
-                          for frame in page.frames:
-                              btn = frame.locator("button:has-text('Yes, get this app back up')")
-                              if btn.count() > 0:
-                                  btn.first.click(force=True)
-                                  print(f"[WOKE UP] Clicked iframe wake button on {url}")
-                                  page.wait_for_timeout(12000)
-                                  break
-
-                          # Wait for stAppViewContainer in main page or inside Streamlit's app iframe
                           rendered = False
+                          clicked_wake = False
                           for _ in range(24):  # up to 120s cold-start boot window
-                              if any(f.locator("[data-testid='stAppViewContainer']").count() > 0 for f in page.frames):
-                                  rendered = True
+                              for frame in page.frames:
+                                  if frame.locator("[data-testid='stAppViewContainer']").count() > 0:
+                                      rendered = True
+                                      break
+                                  if not clicked_wake:
+                                      btn = frame.locator("button:has-text('Yes, get this app back up')")
+                                      if btn.count() > 0:
+                                          btn.first.click(force=True)
+                                          clicked_wake = True
+                                          print(f"[WOKE UP] Clicked wake button on {url}")
+                              if rendered:
                                   break
                               page.wait_for_timeout(5000)
 
