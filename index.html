@@ -46,12 +46,19 @@
     </details>
   </div>
 </header>
-<div class="container update-notice" id="latest-updates" role="status" aria-live="polite">
-  <div class="update-notice-text">
-    <strong>What’s new</strong>
-    <span>Clearer checkout, faster access, and a smoother mobile storefront.</span>
+<div class="container update-notice" id="latest-updates" role="status" aria-live="polite" style="flex-wrap:wrap;gap:10px;">
+  <div class="update-notice-text" style="flex:1;min-width:220px;">
+    <strong>What’s new • v1.3.0</strong>
+    <span>Live Client AI Concierge Demo, instant GHS/USD switcher, and faster Selar checkout.</span>
   </div>
-  <button type="button" class="update-dismiss" id="dismiss-updates" aria-label="Dismiss latest updates">Dismiss</button>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button type="button" class="update-history-btn" id="toggle-update-history" aria-expanded="false" aria-controls="update-history-list" style="background:transparent;border:1px solid rgba(148,163,184,0.35);color:#cbd5e1;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:0.85rem;">History</button>
+    <button type="button" class="update-dismiss" id="dismiss-updates" aria-label="Dismiss latest updates">Dismiss</button>
+  </div>
+  <div id="update-history-list" style="display:none;width:100%;border-top:1px solid rgba(148,163,184,0.2);padding-top:8px;margin-top:2px;font-size:0.88rem;color:#94a3b8;">
+    <div style="margin-bottom:4px;"><strong style="color:#e2e8f0;">v1.2.0:</strong> Clearer checkout, faster access, and a smoother mobile storefront.</div>
+    <div><strong style="color:#e2e8f0;">v1.1.0:</strong> Added Small Business Inventory Tracker (Excel &amp; Google Sheets) and Free Starter Kit.</div>
+  </div>
 </div>
 <main id="main-content">
 <section class="container hero">

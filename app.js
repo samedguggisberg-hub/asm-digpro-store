@@ -111,7 +111,16 @@ if (params.has("utm_source")) {
 }
 
 const updatesNotice = document.getElementById("latest-updates")                      ;
-const UPDATES_VERSION = "2026-12-12.1";
+const UPDATES_VERSION = "2026-12-20.1";
+document.getElementById("toggle-update-history")?.addEventListener("click", () => {
+  const hl = document.getElementById("update-history-list");
+  const hb = document.getElementById("toggle-update-history");
+  if (!hl || !hb) return;
+  const open = hl.style.display === "none";
+  hl.style.display = open ? "block" : "none";
+  hb.setAttribute("aria-expanded", open ? "true" : "false");
+  hb.textContent = open ? "Hide History" : "History";
+});
 function hideUpdatesNotice()       {
   if (!updatesNotice) return;
   updatesNotice.hidden = true;
