@@ -149,14 +149,27 @@ document.addEventListener("click", (evt            ) => {
 
 let CATALOG                 = [];
 
-async function saveLeadToSupabase(payload                       )                   {
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_TStJg-tFWmgJIP4_HRMA8A_g1r4fnk7";
+
+async function saveLeadToSupabase(payload) {
+  if (payload && payload.website) return true;
+  const cleanBody = {
+    client_name: String(payload.client_name || "").trim().slice(0, 120),
+    business_type: String(payload.business_type || "").trim().slice(0, 120),
+    service_requested: String(payload.service_requested || "").trim().slice(0, 160),
+    budget_ghs_usd: String(payload.budget_ghs_usd || "").trim().slice(0, 80),
+    contact_email: String(payload.contact_email || "").trim().slice(0, 160),
+    status: "New"
+  };
   try {
-    const res = await fetch(LEAD_ENDPOINT, {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Prefer": "return=minimal"
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(cleanBody)
     });
     return res.ok;
   } catch (error) {
