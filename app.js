@@ -571,3 +571,26 @@ if ("serviceWorker" in navigator) {
 }
 
 void loadCatalog();
+
+const ASM_WHATSAPP_NUMBER = "233554044168";
+window.addEventListener("DOMContentLoaded", () => {
+  const waBtn = document.getElementById("inq-whatsapp-btn");
+  if (!waBtn) return;
+  const syncWaHref = () => {
+    const name = (document.getElementById("inq-name")?.value || "").trim();
+    const topic = (document.getElementById("inq-topic")?.value || "Custom Template / AI Agent").trim();
+    const details = (document.getElementById("inq-message")?.value || "").trim();
+    const parts = [
+      name ? `Hello ASM DigPro, I'm ${name}.` : "Hello ASM DigPro,",
+      `I'm interested in: ${topic}.`,
+      details ? `Details: ${details.slice(0, 260)}` : ""
+    ].filter(Boolean);
+    waBtn.href = `https://wa.me{ASM_WHATSAPP_NUMBER}?text=${encodeURIComponent(parts.join(" "))}`;
+  };
+  ["inq-name", "inq-topic", "inq-message"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", syncWaHref);
+    if (el) el.addEventListener("change", syncWaHref);
+  });
+  syncWaHref();
+});
