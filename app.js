@@ -96,7 +96,7 @@ async function initLiveGhsToUsdFx()                {
 }
 window.addEventListener("DOMContentLoaded", () => { window.setTimeout(() => void initLiveGhsToUsdFx(), 250); });
 
-const SUPABASE_URL = "https://supabase.co";
+const SUPABASE_URL = "https://yjbfpdanyqnkozharony.supabase.co";
 const LEAD_ENDPOINT = `${SUPABASE_URL}/functions/v1/submit-lead`;
 const STORE_URL = "https://selar.com";
 
