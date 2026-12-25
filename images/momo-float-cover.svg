@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" rx="24" fill="#0B1120"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="#111827" stroke="#1E293B" stroke-width="2"/>
+  <circle cx="56" cy="54" r="7" fill="#EF4444"/>
+  <circle cx="80" cy="54" r="7" fill="#F59E0B"/>
+  <circle cx="104" cy="54" r="7" fill="#10B981"/>
+  <text x="132" y="59" font-family="monospace" font-size="16" fill="#94A3B8">ASM_MoMo_Daily_Float_Tracker.xlsx</text>
+  <rect x="615" y="38" width="136" height="28" rx="14" fill="#064E3B"/>
+  <text x="683" y="57" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#34D399">EXCEL + SHEETS</text>
+  <rect x="48" y="92" width="220" height="104" rx="14" fill="#0F172A" stroke="#1E293B"/>
+  <text x="66" y="122" font-family="Arial,sans-serif" font-size="12" fill="#94A3B8">CLOSING TOTAL FLOAT</text>
+  <text x="66" y="164" font-family="Arial,sans-serif" font-size="28" font-weight="bold" fill="#34D399">GHS 11,278</text>
+  <rect x="290" y="92" width="220" height="104" rx="14" fill="#0F172A" stroke="#1E293B"/>
+  <text x="308" y="122" font-family="Arial,sans-serif" font-size="12" fill="#94A3B8">DAILY AUDIT STATUS</text>
+  <text x="308" y="164" font-family="Arial,sans-serif" font-size="28" font-weight="bold" fill="#38BDF8">BALANCED</text>
+  <rect x="532" y="92" width="220" height="104" rx="14" fill="#0F172A" stroke="#1E293B"/>
+  <text x="550" y="122" font-family="Arial,sans-serif" font-size="12" fill="#94A3B8">MOMO + SHOP MARGIN</text>
+  <text x="550" y="164" font-family="Arial,sans-serif" font-size="28" font-weight="bold" fill="#FBBF24">+GHS 1,678</text>
+  <rect x="48" y="218" width="704" height="182" rx="14" fill="#0F172A" stroke="#1E293B"/>
+  <text x="72" y="254" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#F8FAFC">MTN MoMo • Telecel Cash • AirtelTigo • Physical Cash</text>
+  <rect x="72" y="278" width="490" height="14" rx="7" fill="#10B981"/>
+  <text x="580" y="290" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#34D399">31-Day Auto Reconcile</text>
+  <rect x="72" y="310" width="430" height="14" rx="7" fill="#0EA5E9"/>
+  <text x="580" y="322" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#38BDF8">Shortage / Overage Flag</text>
+  <rect x="72" y="342" width="520" height="14" rx="7" fill="#F59E0B"/>
+  <text x="580" y="354" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#FBBF24">Locked Formulas</text>
+  <text x="72" y="384" font-family="Arial,sans-serif" font-size="13" fill="#64748B">ASM DigPro • Zero Monthly Subscriptions • Built for Ghana Agents &amp; Shops</text>
+</svg>
