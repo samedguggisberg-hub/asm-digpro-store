@@ -25,31 +25,6 @@
     "price_ghs": 35
   },
   {
-    "id": "momo-float-tracker",
-    "name": "MoMo Merchant & Shop Daily Float Reconciliation Tracker",
-    "title": "MoMo Merchant & Shop Daily Float Reconciliation Tracker",
-    "category": "sheets",
-    "badge": "Excel & Google Sheets",
-    "badgeTone": "emerald",
-    "priceGhs": "GHS 35",
-    "price_ghs": 35,
-    "priceUsd": "$3",
-    "ctaText": "Buy Now →",
-    "checkoutUrl": "https://selar.com/m/M_Abdul_Somed",
-    "image": "images/momo-float-cover.svg?v=1",
-    "description": "Reconcile MTN MoMo, Telecel Cash, AirtelTigo Money, and physical shop cash in 3 minutes every evening. Automatically catches daily shortages or overages with locked formulas.",
-    "previewHighlights": [
-      "31-Day Multi-Wallet Reconciliation (Cash + MTN MoMo + Telecel + AirtelTigo)",
-      "Automatic Expected Closing Capital, Daily Variance & 'BALANCED / SHORTAGE' Flags",
-      "Customer Transaction Log with Network Dropdowns & Monthly KPI Dashboard"
-    ],
-    "bullets": [
-      "Works 100% offline in Excel & online in Google Sheets",
-      "Built for Ghana MoMo agents, pharmacies, mini-marts & retail shops",
-      "Locked formula cells prevent accidental staff edits"
-    ]
-  },
-  {
     "title": "AI & Spreadsheet Automation Playbook",
     "ctaText": "Get Guide →",
     "priceGhs": "GHS 50",

@@ -585,7 +585,7 @@ window.addEventListener("DOMContentLoaded", () => {
       `I'm interested in: ${topic}.`,
       details ? `Details: ${details.slice(0, 260)}` : ""
     ].filter(Boolean);
-    waBtn.href = `https://wa.me{ASM_WHATSAPP_NUMBER}?text=${encodeURIComponent(parts.join(" "))}`;
+    waBtn.href = `https://wa.me/${ASM_WHATSAPP_NUMBER}?text=${encodeURIComponent(parts.join(" "))}`;
   };
   ["inq-name", "inq-topic", "inq-message"].forEach((id) => {
     const el = document.getElementById(id);
