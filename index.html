@@ -5,19 +5,19 @@
 <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0d9488" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ASM DigPro | Smart Templates, AI Agents &amp; Digital Guides</title>
+<title>ASM DigPro | Smart Excel/Sheets Templates &amp; Custom AI Agents</title>
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="stylesheet" href="styles.css?v=5" />
 <link rel="canonical" href="https://samedguggisberg-hub.github.io/asm-digpro-store/" />
-<meta name="description" content="Ready-to-use Excel &amp; Google Sheets trackers, AI growth agents, and business playbooks built in Ghana. Pay via MTN MoMo, Telecel Cash (GHS), or International Cards (USD)." />
+<meta name="description" content="Ready-to-use Excel &amp; Google Sheets inventory trackers and custom AI Concierge agents built in Ghana. Pay via MTN MoMo, Telecel Cash (GHS), or International Cards (USD)." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ASM DigPro" />
-<meta property="og:title" content="ASM DigPro | Smart Templates, AI Agents &amp; Digital Guides" />
+<meta property="og:title" content="ASM DigPro | Smart Excel/Sheets Templates &amp; Custom AI Agents" />
 <meta property="og:description" content="Save time &amp; grow revenue with automated Excel/Sheets inventory trackers and AI growth systems. Instant delivery via MTN MoMo &amp; Cards." />
 <meta property="og:url" content="https://samedguggisberg-hub.github.io/asm-digpro-store/" />
 <meta property="og:image" content="https://samedguggisberg-hub.github.io/asm-digpro-store/images/tracker-cover.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="ASM DigPro | Smart Templates, AI Agents &amp; Digital Guides" />
+<meta name="twitter:title" content="ASM DigPro | Smart Excel/Sheets Templates &amp; Custom AI Agents" />
 <meta name="twitter:description" content="Ready-to-use Excel &amp; Google Sheets trackers and AI growth systems built in Ghana." />
 <meta name="twitter:image" content="https://samedguggisberg-hub.github.io/asm-digpro-store/images/tracker-cover.png" />
 <meta name="google-site-verification" content="K55wR78kkIOnwEAwLwGDDcn854k-RJAm36vlUppqV2U" />
@@ -49,7 +49,7 @@
 <div class="container update-notice" id="latest-updates" role="status" aria-live="polite" style="flex-wrap:wrap;gap:10px;">
   <div class="update-notice-text" style="flex:1;min-width:220px;">
     <strong>What’s new • v1.5.0</strong>
-    <span>Fixed 1-tap WhatsApp inquiry routing and updated digital product bundles.</span>
+    <span>Aligned storefront catalog with active Selar inventory bundles + fixed 1-tap WhatsApp inquiry routing.</span>
   </div>
   <div style="display:flex;gap:8px;align-items:center;">
     <button type="button" class="update-history-btn" id="toggle-update-history" aria-expanded="false" aria-controls="update-history-list" style="background:transparent;border:1px solid rgba(148,163,184,0.35);color:#cbd5e1;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:0.85rem;">History</button>
@@ -64,8 +64,8 @@
 <section class="container hero">
   <div>
     <span class="badge">🇬🇭 Built in Ghana • Instant Global Delivery</span>
-    <h1>Smart Templates, AI Agents &amp; Digital Guides</h1>
-    <p class="muted hero-description">Ready-to-use Excel &amp; Google Sheets trackers, business playbooks, and custom AI Concierge systems. Pay securely via MTN MoMo, Telecel Cash (GHS), or International Cards (USD).</p>
+    <h1>Smart Excel/Sheets Templates &amp; Custom AI Agents</h1>
+    <p class="muted hero-description">Ready-to-use Excel &amp; Google Sheets inventory trackers and custom AI Concierge systems built in Ghana. Pay securely via MTN MoMo, Telecel Cash (GHS), or International Cards (USD).</p>
     <div class="hero-actions">
       <a href="#products" class="btn btn-emerald">Browse Products ↓</a>
       <a href="https://asm-digpro-store-demo.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary hero-demo-btn">🏥 Try Live Client AI Demo</a>
@@ -79,7 +79,7 @@
 </section>
 <div class="container"><div class="trust-bar"><span>⚡ Instant Digital Delivery via Selar</span><span>🇬🇭 MTN MoMo, Telecel Cash &amp; AT Money</span><span>🌍 Global Visa, Mastercard &amp; Stripe</span><span>🔒 Verified Zero-Subscription Templates</span></div></div>
 <section id="products" class="container section"><div class="section-head"><div><h2>Featured Digital Products</h2><p id="product-count" class="muted" aria-live="polite">Loading digital catalog...</p></div>
-<div class="filters" role="group" aria-label="Filter products by category"><button type="button" aria-pressed="true" data-category="all" class="filter-btn">All</button><button type="button" aria-pressed="false" data-category="sheets" class="filter-btn">Excel &amp; Sheets</button><button type="button" aria-pressed="false" data-category="ebook" class="filter-btn">E-Books &amp; Guides</button></div></div>
+<div class="filters" role="group" aria-label="Filter products by category"><button type="button" aria-pressed="true" data-category="all" class="filter-btn">All</button><button type="button" aria-pressed="false" data-category="sheets" class="filter-btn">Excel &amp; Sheets</button></div></div>
 <div id="product-grid" class="product-grid"></div></section>
 <section id="free-kit" class="container-narrow section"><div class="panel panel-center"><h2 class="free-kit-title">🎁 Free Download: Daily Business Cashflow Mini-Sheet</h2><p class="muted free-kit-description">Enter your name and email to unlock the free starter template and receive occasional product updates (unsubscribe anytime).</p>
 <form id="free-kit-form" autocomplete="off" class="form-row"><div class="honeypot" aria-hidden="true"><label for="lead-website">Leave this field empty</label><input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div><div class="lead-name-field"><label for="lead-name">First Name</label><input id="lead-name" name="visitor_first_name" type="text" autocomplete="off" data-lpignore="true" required placeholder="e.g. Kwame Mensah" /></div><div class="lead-email-field"><label for="lead-email">Email Address</label><input id="lead-email" name="visitor_email_addr" type="email" autocomplete="off" data-lpignore="true" required placeholder="you@example.com" /></div><div class="form-submit"><button type="submit" class="btn btn-emerald">Unlock Free Kit</button></div></form>
@@ -109,7 +109,7 @@
     <div class="workflow-grid">
       <div class="workflow-card">
         <strong class="workflow-step">1. Pick What Fits Your Work</strong>
-        <p class="muted workflow-description">Choose a ready Excel/Sheets tracker, the AI guide, or request a custom AI assistant.</p>
+        <p class="muted workflow-description">Choose a ready-to-use Excel/Sheets tracker bundle or request a custom AI assistant for your business.</p>
       </div>
       <div class="workflow-card">
         <strong class="workflow-step">2. Pay Easily via MoMo or Card</strong>

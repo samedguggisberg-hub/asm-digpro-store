@@ -1,50 +1,27 @@
 [
   {
-    "title": "Small Business Inventory & Sales Tracker",
-    "ctaText": "Buy Now →",
-    "priceGhs": "GHS 35",
-    "checkoutUrl": "https://selar.com/inventory_tracker",
-    "category": "sheets",
-    "description": "Track daily stock levels, automatic low-stock alerts, profit margins, and daily MoMo/cash sales without expensive monthly software.",
-    "badgeTone": "emerald",
-    "priceUsd": "$3",
     "id": "inv-tracker",
+    "name": "Small Business Inventory & Sales Tracker",
+    "title": "Small Business Inventory & Sales Tracker",
+    "category": "sheets",
+    "badge": "Excel & Google Sheets • 4-in-1 Bundle",
+    "badgeTone": "emerald",
+    "priceGhs": "GHS 35",
+    "price_ghs": 35,
+    "priceUsd": "$3",
+    "ctaText": "Buy Now →",
+    "checkoutUrl": "https://selar.com",
+    "image": "images/tracker-cover.svg?v=4",
+    "description": "Track daily stock levels, automatic low-stock alerts, profit margins, and daily MoMo/cash sales without expensive monthly software.",
     "previewHighlights": [
-      "4-in-1 Bundle: General Shop, Provisions (Expiry), Clothing (Size/Color) & Electronics (Warranty)",
+      "4-in-1 Bundle: General Shop ($3), Provisions & Expiry ($3.30), Clothing ($3) & Electronics ($3.30)",
       "Automated Stock Reorder Alerts (Red/Amber/Green status) & Row Completeness Check",
       "Locked Formula Cells in Excel + Instant Dashboard Profit & Restock Summary"
     ],
     "bullets": [
       "Works offline in Excel & online in Google Sheets",
-      "Ideal for retail shops, pharmacies & mini-marts",
-      "Includes step-by-step setup guide"
-    ],
-    "image": "images/tracker-cover.svg?v=4",
-    "badge": "Excel & Google Sheets",
-    "name": "Small Business Inventory & Sales Tracker",
-    "price_ghs": 35
-  },
-  {
-    "title": "AI & Spreadsheet Automation Playbook",
-    "ctaText": "Get Guide →",
-    "priceGhs": "GHS 50",
-    "checkoutUrl": "https://selar.com/m/M_Abdul_Somed",
-    "category": "ebook",
-    "description": "A practical handbook showing entrepreneurs, students, and freelancers how to turn simple spreadsheets and AI prompts into daily income.",
-    "badgeTone": "amber",
-    "priceUsd": "$5",
-    "id": "automation-playbook",
-    "previewHighlights": [
-      "25+ Ready-to-Use AI Prompts for Accounting, Sales & Operations",
-      "Step-by-Step Guide to Packaging & Selling Templates via Selar",
-      "Printable Cheat Sheets for Daily Business Workflows"
-    ],
-    "bullets": [
-      "Copy-and-paste business & productivity prompts",
-      "Pricing & selling digital products in Africa",
-      "Mobile-friendly PDF format"
-    ],
-    "image": "images/ebook-cover.svg?v=4",
-    "badge": "E-Book & Action Guide"
+      "Ideal for retail shops, pharmacies, clothing & electronics stores",
+      "Includes sample data and step-by-step setup guide"
+    ]
   }
 ]
